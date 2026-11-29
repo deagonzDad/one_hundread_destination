@@ -68,8 +68,10 @@ const { customId, imgSrc = "", altDesc = "" } = Astro.props;
           cy 0.35s cubic-bezier(0.22, 1, 0.36, 1),
           transform 0.2s ease;
       }
-      .pointer-svg:hover #blurCircle {
-        transform: scale(1.12);
+      @media (hover: hover) and (pointer: fine) {
+        .pointer-svg:hover #blurCircle {
+          transform: scale(1.12);
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         #mainCircle {
@@ -127,6 +129,7 @@ const { customId, imgSrc = "", altDesc = "" } = Astro.props;
     top: 0;
     left: 0;
     object-fit: contain;
+    overflow: visible;
   }
 </style>
 <script>

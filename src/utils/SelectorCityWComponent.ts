@@ -131,7 +131,13 @@ class HTMLPlaceElement extends HTMLElement {
     ) {
       const displayCountry =
         this.placeName || this.countryKey?.replace(/-/g, " ") || "";
-      textDivCtn.innerHTML = `<p>${this.placeKey}</p><small>${displayCountry}</small>`;
+      const titleEl = document.createElement("p");
+      titleEl.textContent = this.placeKey ?? "";
+      titleEl.title = this.placeKey ?? "";
+      const countryEl = document.createElement("small");
+      countryEl.textContent = displayCountry;
+      countryEl.title = displayCountry;
+      textDivCtn.replaceChildren(titleEl, countryEl);
 
       firstLineDivCtn.innerHTML = `<div class="sphere" style="--var-main:${this.firstLineMain}; --var-secondary:${this.firstLineSecondary}"></div>`;
 

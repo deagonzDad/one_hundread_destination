@@ -23,6 +23,7 @@ const generatedHref = generateUrl(href);
     cursor: pointer;
     touch-action: manipulation;
     display: inline-flex;
+    max-width: 100%;
     min-width: 44px;
     min-height: 44px;
     box-sizing: border-box;
@@ -30,7 +31,8 @@ const generatedHref = generateUrl(href);
     border: 1px solid rgba(255, 255, 255, 0.32);
     background-color: rgba(12, 14, 18, 0.52);
     backdrop-filter: blur(8px);
-    padding: 0.7rem 3rem;
+    padding: clamp(0.6rem, 0.45rem + 0.4vw, 0.85rem)
+      clamp(1.6rem, 1rem + 2vw, 3rem);
     text-decoration: none;
     color: white;
     align-items: center;
@@ -78,9 +80,10 @@ const generatedHref = generateUrl(href);
     }
   }
   .btn--text {
-    font-size: 3rem;
-    line-height: 1;
-    white-space: nowrap;
+    font-size: clamp(1.8rem, 1.2rem + 1.8vw, 3rem);
+    line-height: 1.08;
+    text-align: center;
+    text-wrap: balance;
     transform: translateY(0.05em);
   }
 </style>

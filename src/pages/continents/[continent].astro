@@ -181,11 +181,13 @@ const image = `/images/continents/${continentImg}.webp`;
 </script>
 <style>
   .main-body {
+    container-type: inline-size;
+    container-name: continent-layout;
     height: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0%, 100%);
-    gap: 2rem;
+    gap: clamp(1.2rem, 0.8rem + 1.5vw, 2rem);
   }
   .main-img {
     object-fit: contain;
@@ -209,9 +211,12 @@ const image = `/images/continents/${continentImg}.webp`;
       BlinkMacSystemFont,
       sans-serif;
     text-transform: capitalize;
-    font-size: 3rem;
+    font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
     text-wrap: balance;
+    text-align: center;
   }
   .header-bar {
     width: 100%;
@@ -242,13 +247,15 @@ const image = `/images/continents/${continentImg}.webp`;
   }
   .symbology-summary {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    min-height: 44px;
+    gap: 0.6rem 1rem;
     cursor: pointer;
     list-style: none;
     font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-    font-size: 1.7rem;
+    font-size: clamp(1.5rem, 1.2rem + 0.6vw, 1.7rem);
     letter-spacing: 0.06em;
     color: #add8e6;
     user-select: none;
@@ -319,9 +326,9 @@ const image = `/images/continents/${continentImg}.webp`;
     display: flex;
     height: 100%;
     min-height: 0;
-    padding: 1.5rem;
+    padding: clamp(0.8rem, 0.5rem + 1.2vw, 1.5rem);
     box-sizing: border-box;
-    border-radius: 20px;
+    border-radius: clamp(12px, 0.8rem + 1vw, 20px);
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow:
@@ -330,16 +337,19 @@ const image = `/images/continents/${continentImg}.webp`;
     overflow-y: hidden;
   }
   .card-body-ctn {
+    container-type: inline-size;
+    container-name: city-list;
     height: 100%;
     width: 100%;
-    padding: 0 1rem;
+    padding: 0 clamp(0.2rem, 0.2rem + 0.8vw, 1rem);
     overflow-y: scroll;
+    overscroll-behavior: contain;
     scrollbar-color: #252525 rgb(26, 26, 26);
     scrollbar-gutter: stable both-edges;
     scrollbar-width: thin;
   }
   .icon-style {
-    font-size: 4.4rem;
+    font-size: clamp(2.8rem, 2rem + 2vw, 4.4rem);
     line-height: 1;
     display: block;
     transition: transform 160ms var(--ease-out);
@@ -426,7 +436,10 @@ const image = `/images/continents/${continentImg}.webp`;
   @media screen and (max-width: 1000px) {
     .main-body {
       grid-template-columns: minmax(0%, 100%);
-      grid-template-rows: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+    }
+    .main-img {
+      max-height: 40dvh;
     }
     .secondary-title {
       font-size: 2rem;

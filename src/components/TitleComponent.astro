@@ -78,7 +78,11 @@ const Tag = as;
     --min-font-size: calc(var(--base-font-size) / 2.5);
     display: flex;
     align-items: center;
-    font-size: clamp(var(--min-font-size), 7.5vw, var(--base-font-size));
+    font-size: clamp(
+      var(--min-font-size),
+      calc(var(--min-font-size) + 4.5vw),
+      var(--base-font-size)
+    );
     color: white;
     font-stretch: expanded;
     line-height: 1.02;

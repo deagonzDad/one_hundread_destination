@@ -1,4 +1,6 @@
 :host {
+  container-type: inline-size;
+  container-name: city-card;
   width: 100%;
   display: block;
   border-radius: 1.2rem;
@@ -56,8 +58,10 @@
 .selector-city-link {
   display: flex;
   align-items: center;
+  gap: clamp(0.6rem, 0.4rem + 1cqi, 1.2rem);
   width: 100%;
-  padding: 1rem 2rem;
+  padding: clamp(0.8rem, 0.6rem + 0.8cqi, 1.1rem)
+    clamp(1rem, 0.7rem + 2cqi, 2rem);
   box-sizing: border-box;
   text-decoration: none;
   color: inherit;
@@ -71,10 +75,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: clamp(3rem, 2.2rem + 2.5cqi, 4.4rem);
+  height: clamp(3rem, 2.2rem + 2.5cqi, 4.4rem);
   flex-shrink: 0;
-  margin-right: 1.5rem;
   color: rgba(255, 255, 255, 0.9);
 }
 .climate-icon svg {
@@ -96,27 +99,48 @@
 
 .item-2 {
   flex: 3;
+  min-width: 0;
   display: grid;
   grid-template-rows: 2fr 1fr;
 }
 
 .charger-ctn {
-  width: 50%;
+  width: 65%;
+  min-height: 0.8rem;
 }
 .charger-main {
   width: 50%;
   height: 50%;
+  min-height: 0.45rem;
   background-color: white;
   border-radius: 50px;
 }
+#title-ctn {
+  min-width: 0;
+}
 #title-ctn > p {
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
   margin: 0;
   text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 #title-ctn > small {
-  font-size: 1.5rem;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@supports (font-size: 1cqi) {
+  #title-ctn > p {
+    font-size: clamp(1.6rem, 1.2rem + 1.5cqi, 2.1rem);
+  }
+  #title-ctn > small {
+    font-size: clamp(1.2rem, 1rem + 0.8cqi, 1.5rem);
+  }
 }
 
 #first-line {
@@ -127,8 +151,8 @@
 .sphere {
   --var-main: #3498db;
   --var-secondary: #99d6ff;
-  width: 50px;
-  height: 50px;
+  width: clamp(3rem, 2.2rem + 3cqi, 5rem);
+  height: clamp(3rem, 2.2rem + 3cqi, 5rem);
   border-radius: 50%;
   background: radial-gradient(
     circle at 30% 30%,
@@ -147,8 +171,8 @@
   place-items: center;
 }
 .dot {
-  width: 20px;
-  height: 20px;
+  width: clamp(1rem, 0.8rem + 1.2cqi, 2rem);
+  height: clamp(1rem, 0.8rem + 1.2cqi, 2rem);
   border-radius: 50%;
   background-color: #008cba;
 }
@@ -162,22 +186,22 @@
   align-items: center;
 }
 .small-ring {
-  width: 45px;
-  height: 45px;
+  width: clamp(2.8rem, 2rem + 2.5cqi, 4.5rem);
+  height: clamp(2.8rem, 2rem + 2.5cqi, 4.5rem);
   border: 2px solid #9933ff;
   border-radius: 50%;
   background-color: transparent;
 }
 
 .big-ring {
-  width: 30px;
-  height: 30px;
-  border-width: 10px;
+  width: clamp(2rem, 1.5rem + 1.5cqi, 3rem);
+  height: clamp(2rem, 1.5rem + 1.5cqi, 3rem);
+  border-width: clamp(0.6rem, 0.4rem + 0.6cqi, 1rem);
 }
 
 .outer-ring {
-  width: 44px;
-  height: 44px;
+  width: clamp(2.8rem, 2rem + 2.5cqi, 4.4rem);
+  height: clamp(2.8rem, 2rem + 2.5cqi, 4.4rem);
   border: 3px solid #00aaff;
   border-radius: 50%;
   display: flex;
@@ -185,34 +209,32 @@
   align-items: center;
 }
 .inner-ring {
-  width: 25px;
-  height: 25px;
-  border: 7px solid #9933ff;
+  width: clamp(1.6rem, 1.2rem + 1.2cqi, 2.5rem);
+  height: clamp(1.6rem, 1.2rem + 1.2cqi, 2.5rem);
+  border: clamp(0.45rem, 0.35rem + 0.3cqi, 0.7rem) solid #9933ff;
   border-radius: 50%;
 }
 
-@media screen and (max-width: 1000px) {
-  #title-ctn > p {
-    font-size: 1.8rem;
-    margin: 0;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    width: 100%;
-  }
-
-  #title-ctn > small {
-    font-size: 1.4rem;
-  }
+@container city-card (max-width: 480px) {
   .charger-ctn {
     width: 100%;
   }
-  .dot {
-    width: 15px;
-    height: 15px;
+  #second-line,
+  #third-line {
+    display: none;
+  }
+}
+
+@container city-card (max-width: 340px) {
+  #first-line {
+    display: none;
   }
 }
 
 @media screen and (max-width: 640px) {
+  .charger-ctn {
+    width: 100%;
+  }
   #second-line,
   #third-line {
     display: none;

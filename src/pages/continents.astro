@@ -123,10 +123,12 @@ const totalDestinations = CONTINENT_IDS.reduce(
   }
 
   .continents-stage {
+    container-type: inline-size;
+    container-name: continents-stage;
     display: flex;
     flex-direction: column;
     height: 100%;
-    gap: 1.5rem;
+    gap: clamp(1rem, 0.7rem + 1vw, 1.5rem);
   }
 
   .atlas-status-bar {
@@ -134,8 +136,9 @@ const totalDestinations = CONTINENT_IDS.reduce(
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding: 1rem 2rem;
+    gap: clamp(0.6rem, 0.4rem + 0.8vw, 1rem);
+    padding: clamp(0.8rem, 0.6rem + 0.8vw, 1.1rem)
+      clamp(1.2rem, 0.8rem + 1.5vw, 2rem);
     border-radius: 12px;
     background-color: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -146,7 +149,7 @@ const totalDestinations = CONTINENT_IDS.reduce(
 
   .atlas-status-label {
     font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-    font-size: 1.9rem;
+    font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
     line-height: 1;
     letter-spacing: 0.08em;
     color: #add8e6;
@@ -155,10 +158,19 @@ const totalDestinations = CONTINENT_IDS.reduce(
 
   .atlas-status-preview {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 1.4rem;
+    font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.45rem);
     line-height: 1.4;
     color: rgba(255, 255, 255, 0.88);
     text-wrap: pretty;
+  }
+
+  @supports (font-size: 1cqi) {
+    .atlas-status-label {
+      font-size: clamp(1.5rem, 1.2rem + 1cqi, 2rem);
+    }
+    .atlas-status-preview {
+      font-size: clamp(1.25rem, 1.1rem + 0.5cqi, 1.45rem);
+    }
   }
 
   @keyframes status-preview-settle {

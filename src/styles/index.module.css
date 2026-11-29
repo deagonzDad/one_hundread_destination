@@ -1,5 +1,8 @@
 .img-container {
+  container-type: inline-size;
+  container-name: home-stage;
   position: relative;
+  min-height: calc(100dvh - clamp(1.6rem, 1rem + 2vw, 3rem));
   height: 100%;
   overflow: hidden;
 }
@@ -13,16 +16,18 @@
 }
 .main-block {
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 2rem;
+  gap: clamp(1rem, 0.8rem + 1vw, 1.8rem);
+  padding: clamp(1.2rem, 1rem + 2vw, 3rem);
   box-sizing: border-box;
   background-color: rgba(0, 0, 0, 0.62);
+}
+@supports (padding: 1cqi) {
+  .main-block {
+    padding: clamp(1.2rem, 1rem + 2cqi, 3rem);
+  }
 }

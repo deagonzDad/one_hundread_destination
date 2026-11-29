@@ -24,7 +24,11 @@ const {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#000000" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
@@ -53,13 +57,17 @@ const {
   body {
     margin: 0;
     padding: 0;
+    overflow-x: clip;
   }
   .page-wrapper {
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
     height: 100dvh;
-    padding: 1.5rem;
+    padding-top: calc(clamp(0.8rem, 0.5rem + 1vw, 1.5rem) + env(safe-area-inset-top, 0px));
+    padding-right: calc(clamp(0.8rem, 0.5rem + 1vw, 1.5rem) + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(clamp(0.8rem, 0.5rem + 1vw, 1.5rem) + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(clamp(0.8rem, 0.5rem + 1vw, 1.5rem) + env(safe-area-inset-left, 0px));
     box-sizing: border-box;
   }
   @media (max-width: 1000px) {
