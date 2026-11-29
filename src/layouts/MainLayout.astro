@@ -3,31 +3,37 @@ import "@styles/global.css";
 import "@fontsource/bebas-neue";
 import Layout from "./Layout.astro";
 import TitleComponent from "src/components/TitleComponent.astro";
-import { TextAnimationMix } from "src/utils/transitions";
+import {
+  HeaderAnimation,
+  PageContentAnimation,
+  TextAnimationMix,
+} from "src/utils/transitions";
 import igIcon from "@assets/svg/ig-icon.svg";
 import linkedInIcon from "@assets/svg/linkedIn-icon.svg";
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  canonical?: URL | string | undefined;
 }
 const {
   title,
   image,
   description = "A journey to 100 dream destinations.",
+  canonical,
 } = Astro.props;
 ---
 
-<Layout {title} {description} {image}>
+<Layout {title} {description} {image} {canonical}>
   <Fragment slot={"head"}></Fragment>
-  <header>
+  <header transition:name="mainHeader" transition:animate={HeaderAnimation}>
     <div class="title--layer">
       <TitleComponent
         transitionName="titleText"
         transitionAnimate={TextAnimationMix}
       />
     </div>
-    <nav>
+    <nav aria-label="Primary navigation">
       <div class="social-links">
         <a
           href="https://www.linkedin.com/in/anellvelazquez/"
@@ -35,7 +41,13 @@ const {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src={linkedInIcon.src} alt="LinkedIn" />
+          <img
+            src={linkedInIcon.src}
+            alt="LinkedIn"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
         <a
           href="https://www.instagram.com/anell.design/"
@@ -43,16 +55,22 @@ const {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src={igIcon.src} alt="Instagram" />
+          <img
+            src={igIcon.src}
+            alt="Instagram"
+            width="24"
+            height="24"
+            decoding="async"
+          />
         </a>
         <!-- Add more social media links here -->
       </div>
       <button class="nav-button" onclick="history.back()" aria-label="Go Back">
-        <span class="material-icons">arrow_back</span>
+        <span class="material-icons" aria-hidden="true">arrow_back</span>
       </button>
     </nav>
   </header>
-  <main>
+  <main transition:name="mainContent" transition:animate={PageContentAnimation}>
     <slot />
   </main>
 </Layout>
@@ -81,6 +99,11 @@ const {
     gap: 1.5rem;
   }
   .nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     background-color: #fff;
     color: #000;
     border: 1px solid #fff;
@@ -91,11 +114,29 @@ const {
     font-size: 1.6rem;
     transition:
       background-color 0.3s,
-      color 0.3s;
+      color 0.3s,
+      transform 0.15s ease;
   }
   .nav-button:hover {
     background-color: #000;
     color: #fff;
+  }
+  .nav-button:active {
+    transform: scale(0.96);
+  }
+  .nav-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-button {
+      transition:
+        background-color 0.3s,
+        color 0.3s;
+    }
+    .nav-button:active {
+      transform: none;
+    }
   }
 
   .social-links {
@@ -105,6 +146,9 @@ const {
   }
   .social-links a {
     display: flex;
+    min-width: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
     color: #fff;
     text-decoration: none;
     font-size: 1.8rem;
@@ -116,6 +160,11 @@ const {
     align-items: center;
   }
   .social-links a:hover {
+    border-color: #fff;
+  }
+  .social-links a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
     border-color: #fff;
   }
   .social-links img {

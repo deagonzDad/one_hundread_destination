@@ -1,0 +1,66 @@
+---
+import MainLayout from "src/layouts/MainLayout.astro";
+import BtnContinent from "src/components/BtnContinent.astro";
+---
+
+<MainLayout
+  title="404 - Page Not Found | 100 Destinations"
+  description="The destination you are looking for could not be found. Return home or explore the world map."
+>
+  <section class="not-found">
+    <h2 class="code">404</h2>
+    <p class="subtitle">Destination Not Found</p>
+    <p class="message">
+      The route you followed is not on our map. Head back home or explore the
+      world map to find your next destination.
+    </p>
+    <div class="actions">
+      <BtnContinent href="/" text="Back Home" />
+      <BtnContinent href="continents/" text="World Map" />
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    text-align: center;
+    gap: 1.6rem;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+
+  .code {
+    font-size: clamp(8rem, 18vw, 16rem);
+    line-height: 0.9;
+    margin: 0;
+    letter-spacing: 0.05em;
+  }
+
+  .subtitle {
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    margin: 0;
+    letter-spacing: 0.08em;
+  }
+
+  .message {
+    font-size: 2rem;
+    opacity: 0.8;
+    max-width: 52rem;
+    margin: 0;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+</style>

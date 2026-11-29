@@ -7,17 +7,33 @@ import MainLayout from "src/layouts/MainLayout.astro";
 export async function getStaticPaths() {
   return Object.entries(POSITION_NAME_MAP).map(
     ([key, { continentImg, name }], index, array) => {
-      const lastCity = array[index - 1]?.[0];
-      const nextCity = array[index + 1]?.[0];
+      const lastEntry = array[index - 1];
+      const nextEntry = array[index + 1];
       return {
         params: { continent: key },
-        props: { continentImg, continentName: key, lastCity, nextCity, name },
+        props: {
+          continentImg,
+          continentName: key,
+          lastCity: lastEntry?.[0],
+          lastCityName: lastEntry?.[1].name,
+          nextCity: nextEntry?.[0],
+          nextCityName: nextEntry?.[1].name,
+          name,
+        },
       };
     },
   );
 }
 
-const { continentImg, continentName, lastCity, nextCity, name } = Astro.props;
+const {
+  continentImg,
+  continentName,
+  lastCity,
+  lastCityName,
+  nextCity,
+  nextCityName,
+  name,
+} = Astro.props;
 const image = `/images/continents/${continentImg}.webp`;
 ---
 
@@ -33,7 +49,13 @@ const image = `/images/continents/${continentImg}.webp`;
     data-continent-name={continentName}
   >
     <div class="secondary-block">
-      <img src="" alt="continent" class="main-img" id="main-img" />
+      <img
+        src=""
+        alt={`Map of ${name}`}
+        class="main-img"
+        id="main-img"
+        decoding="async"
+      />
     </div>
     <div class="secondary-block">
       <div class="header-bar">
@@ -44,8 +66,9 @@ const image = `/images/continents/${continentImg}.webp`;
                 <a
                   href={generateUrl(`/continents/${lastCity}/`)}
                   class="btn-change"
+                  aria-label={`Previous continent: ${lastCityName}`}
                 >
-                  <span class="material-icons md-dark icon-style">
+                  <span class="material-icons icon-style" aria-hidden="true">
                     arrow_back
                   </span>
                 </a>
@@ -59,11 +82,9 @@ const image = `/images/continents/${continentImg}.webp`;
                 <a
                   href={generateUrl(`/continents/${nextCity}/`)}
                   class="btn-change"
+                  aria-label={`Next continent: ${nextCityName}`}
                 >
-                  <span
-                    class="material-icons md-dark icon-style"
-                    style="color:white;"
-                  >
+                  <span class="material-icons icon-style" aria-hidden="true">
                     arrow_forward
                   </span>
                 </a>
@@ -83,7 +104,11 @@ const image = `/images/continents/${continentImg}.webp`;
 
 <script>
   import "@utils/SelectorCityWComponent";
-  import { GetJson, generateUrl } from "@utils/urlGenerator";
+  import {
+    GetJson,
+    generateDestinationUrl,
+    generateUrl,
+  } from "@utils/urlGenerator";
   import { SetDataAttributes } from "@utils/DataParsers";
   import {
     generateRandomNumber,
@@ -102,9 +127,12 @@ const image = `/images/continents/${continentImg}.webp`;
       (async () => {
         const jsonUrl = `json/${mainData.continentImg}.json`;
         const file = (await GetJson(jsonUrl)) as Places;
+        if (!document.body.contains(cardBodyCtn)) {
+          return;
+        }
         cardBodyCtn.innerHTML = "";
 
-        Object.entries(file).map(([key, item]) => {
+        Object.entries(file).map(([key, item], index) => {
           const cityElement = document.createElement("selector-city");
 
           //RandomSelectorTemporal
@@ -118,6 +146,10 @@ const image = `/images/continents/${continentImg}.webp`;
             countryKey: item.country.toLowerCase().replace(/\s/g, "-"),
             continentName: mainData.continentImg ?? "",
             placeName: item.country,
+            href: generateDestinationUrl(
+              mainData.continentName ?? mainData.continentImg ?? "",
+              key,
+            ),
             weather: "test",
             firstLineMain: mainColor,
             firstLineSecondary: secondaryColor,
@@ -125,6 +157,7 @@ const image = `/images/continents/${continentImg}.webp`;
             thirdLine: `${validCircles[randomIndexGen()]}`,
           });
 
+          cityElement.style.setProperty("--item-index", `${Math.min(index, 12)}`);
           cardBodyCtn.appendChild(cityElement);
         });
       })();
@@ -133,12 +166,7 @@ const image = `/images/continents/${continentImg}.webp`;
     }
   }
 
-  if (document.startViewTransition()) {
-    document.addEventListener("astro:after-swap", initializePage);
-    initializePage();
-  } else {
-    document.addEventListener("DOMContentLoaded", initializePage);
-  }
+  document.addEventListener("astro:page-load", initializePage);
 </script>
 <style>
   .main-body {
@@ -158,9 +186,16 @@ const image = `/images/continents/${continentImg}.webp`;
     display: flex;
     width: 100%;
     height: 100%;
+    min-height: 0;
   }
   .secondary-title {
-    font-family: "Segoe UI Regular";
+    font-family:
+      "Segoe UI Regular",
+      "Segoe UI",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
     text-transform: capitalize;
     font-size: 3rem;
   }
@@ -185,6 +220,7 @@ const image = `/images/continents/${continentImg}.webp`;
   .card-body {
     display: flex;
     height: 100%;
+    min-height: 0;
     padding: 2%;
     border-radius: 20px;
     box-shadow: 0 0 2rem 1rem rgba(255, 255, 255, 0.1) inset;
@@ -202,9 +238,61 @@ const image = `/images/continents/${continentImg}.webp`;
   .icon-style {
     font-size: 5rem;
   }
+  .btn-change {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    color: white;
+    text-decoration: none;
+    border-radius: 0.8rem;
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease;
+  }
+  .btn-change:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  .btn-change:active {
+    transform: scale(0.94);
+  }
+  .btn-change:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
   .btn-change:visited {
     text-decoration: none;
     color: white;
+  }
+
+  @keyframes city-item-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .card-body-ctn :global(selector-city) {
+    animation: city-item-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--item-index, 0) * 35ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-change {
+      transition: background-color 0.2s ease;
+    }
+    .btn-change:hover,
+    .btn-change:active {
+      transform: none;
+    }
+    .card-body-ctn :global(selector-city) {
+      animation: none;
+    }
   }
 
   @media screen and (max-width: 1000px) {
@@ -214,9 +302,6 @@ const image = `/images/continents/${continentImg}.webp`;
     }
     .secondary-title {
       font-size: 2rem;
-    }
-    .card-body-ctn {
-      overflow-y: visible;
     }
     .card-ctn {
       align-content: flex-start;

@@ -11,7 +11,7 @@ const {
   title,
   description,
   url,
-  image = "/images/places/image.webp",
+  image = "/images/places/FullMap.webp",
 } = Astro.props;
 
 const canonicalUrl = new URL(url, Astro.site);
@@ -20,7 +20,7 @@ let imagePath;
 if (image) {
   imagePath = typeof image === "string" ? image : image.src;
 } else {
-  imagePath = "/images/places/image.webp";
+  imagePath = "/images/places/FullMap.webp";
 }
 
 const imageUrl = new URL(imagePath, Astro.site);

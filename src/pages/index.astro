@@ -15,12 +15,17 @@ import BtnContinent from "src/components/BtnContinent.astro";
   title="100 Destinations - Discover Your Next Adventure"
   description="Explore 100 of the world's most captivating destinations. Your ultimate travel guide to iconic landmarks, hidden gems, and unforgettable experiences."
 >
-  <div class={indexStyles["img-container"]}>
+  <main
+    class={indexStyles["img-container"]}
+    transition:name="homeStage"
+    transition:animate={IndexLayoutAnimation}
+  >
     <img
       class={indexStyles["img-map"]}
       src={FullMapImg.src}
       alt="World map background"
-      transition:animate={IndexLayoutAnimation}
+      decoding="async"
+      fetchpriority="high"
     />
     <div class={indexStyles["main-block"]}>
       <TitleComponent
@@ -30,5 +35,5 @@ import BtnContinent from "src/components/BtnContinent.astro";
       />
       <BtnContinent href="continents/" text="Start Exploring" />
     </div>
-  </div>
+  </main>
 </Layout>

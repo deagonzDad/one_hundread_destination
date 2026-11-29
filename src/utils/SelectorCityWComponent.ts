@@ -1,11 +1,6 @@
 import styles from "@styles/webComponents/selectorCityWComponent.css?raw";
-import { generateUrl } from "@utils/urlGenerator";
+import { generateDestinationUrl, generateUrl } from "@utils/urlGenerator";
 import { getPositiveInteger } from "@utils/DataParsers";
-import {
-  QUERYSTRING_CONTINENT,
-  QUERYSTRING_COUNTRY_NAME,
-  QUERYSTRING_PLACE_TO_VISIT,
-} from "@constants/worldMapConstants";
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
 
@@ -28,7 +23,6 @@ class HTMLPlaceElement extends HTMLElement {
   private countryKey: baseDataset;
   private placeKey: baseDataset;
   private continentName: baseDataset;
-  private placeName: baseDataset;
   private weatherType: baseDataset;
   private firstLineMain: baseDataset;
   private firstLineSecondary: baseDataset;
@@ -41,35 +35,33 @@ class HTMLPlaceElement extends HTMLElement {
     this.shadowRoot!.adoptedStyleSheets = [sheet];
 
     this.shadowRoot!.innerHTML = `
-    <div class="flex-item" id="weather-ctn"></div>
-    <div class="flex-item item-2">
-      <div id="title-ctn">
+    <a class="selector-city-link" id="city-link" href="#">
+      <div class="flex-item" id="weather-ctn"></div>
+      <div class="flex-item item-2">
+        <div id="title-ctn">
+        </div>
+        <div class="charger-ctn">
+          <div class="charger-main"></div>
+        </div>
       </div>
-      <div class="charger-ctn">
-        <div class="charger-main"></div>
-      </div>
-    </div>
-    <div class="flex-item" id="first-line"></div>
-    <div class="flex-item diamond" id="second-line"></div>
-    <div class="flex-item" id="third-line"></div>
+      <div class="flex-item" id="first-line"></div>
+      <div class="flex-item diamond" id="second-line"></div>
+      <div class="flex-item" id="third-line"></div>
+    </a>
     `;
   }
 
   connectedCallback() {
     this._extractAndFilterData();
     this._createNewElements();
-    this.addEventListener("click", this._createEventListener);
   }
 
-  disconnectCallback() {
-    this.removeEventListener("click", this._createEventListener);
-  }
+  disconnectedCallback() {}
 
   private _extractAndFilterData() {
     this.countryKey = this.dataset.countryKey;
     this.placeKey = this.dataset.placeKey;
     this.continentName = this.dataset.continentName;
-    this.placeName = this.dataset.placeName;
     this.weatherType = this.dataset.weather;
     this.firstLineMain = this.dataset.firstLineMain;
     this.firstLineSecondary = this.dataset.firstLineSecondary;
@@ -78,6 +70,9 @@ class HTMLPlaceElement extends HTMLElement {
   }
 
   private _createNewElements() {
+    const cityLink = this.shadowRoot!.querySelector(
+      "#city-link",
+    ) as HTMLAnchorElement;
     const imgDivCtn = this.shadowRoot!.querySelector(
       "#weather-ctn",
     ) as HTMLDivElement;
@@ -93,6 +88,21 @@ class HTMLPlaceElement extends HTMLElement {
     const thirdLineDivCtn = this.shadowRoot!.querySelector(
       "#third-line",
     ) as HTMLDivElement;
+
+    if (cityLink) {
+      const explicitHref = this.dataset.href;
+      if (explicitHref) {
+        cityLink.href = explicitHref;
+      } else if (this.continentName && this.placeKey) {
+        cityLink.href = generateDestinationUrl(
+          this.continentName,
+          this.placeKey,
+        );
+      } else {
+        cityLink.removeAttribute("href");
+      }
+    }
+
     if (
       this.weatherType &&
       imgDivCtn &&
@@ -105,8 +115,11 @@ class HTMLPlaceElement extends HTMLElement {
       imgCtn.src = generateUrl(
         `/images/components/weather_${this.weatherType}.png`,
       );
+      imgCtn.alt = "";
+      imgCtn.loading = "lazy";
+      imgCtn.decoding = "async";
       imgCtn.classList.add("weather-img");
-      imgDivCtn.appendChild(imgCtn);
+      imgDivCtn.replaceChildren(imgCtn);
 
       textDivCtn.innerHTML = `<p>${this.placeKey}</p><small>${this.countryKey}</small>`;
 
@@ -127,22 +140,6 @@ class HTMLPlaceElement extends HTMLElement {
         .join("");
 
       secondLineDivCtn.innerHTML = dotLayout;
-    }
-  }
-  private _createEventListener() {
-    if (
-      this.countryKey &&
-      this.placeKey &&
-      this.continentName &&
-      this.placeName
-    ) {
-      const redirectionUrl = generateUrl(
-        `/continents/place/?${QUERYSTRING_COUNTRY_NAME}=${this.countryKey}&${QUERYSTRING_PLACE_TO_VISIT}=${this.placeKey}&${QUERYSTRING_CONTINENT}=${this.continentName}`,
-      );
-
-      window.location.href = redirectionUrl;
-    } else {
-      console.error("Missing data attributes on selector-city element.");
     }
   }
 }

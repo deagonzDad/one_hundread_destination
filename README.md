@@ -1,52 +1,74 @@
 # One Hundred Destination
 
-## Project Overview
-
-"One Hundred Destination" is a static web application designed to allow users to explore a curated list of 100 dream travel destinations across the globe. Built with Astro, the project prioritizes performance, responsiveness, and an intuitive user experience, translating a detailed design into a functional and visually appealing site.
+"One Hundred Destination" is a static Astro web application for exploring a curated collection of **100 dream travel destinations** across 6 continents.
 
 ## Features
 
-### Home Page
-- Displays the main title "100 Dream Destinations" with an interactive world map background.
-- Features a prominent "Start Exploring" button to begin the journey.
+- **Home Page (`/`)**: Displays the "100 Dream Destinations" title over the world map background with a "Start Exploring" action.
+- **Continent Selection (`/continents`)**: Interactive world map (`FullMapComponent`) for choosing a continent.
+- **Continent Detail (`/continents/[continent]`)**: Continent map alongside a scrollable, interactive list of destinations in that region.
+- **Destination Detail (`/continents/[continent]/[city]`)**: Dedicated static route for each of the 100 destinations with imagery, map pointer, summary, and expandable highlights.
+- **Static JSON Endpoints (`/json/[continent].json`)**: Pre-rendered continent destination data feeds.
 
-### Continent Selection
-- Presents an interactive world map where users can select a continent.
-- Continent labels highlight on hover/click, leading to a detailed view of destinations within that continent.
+## Data Architecture (Single Source of Truth)
 
-### Continent Detail Page
-- Shows a map of the selected continent alongside a scrollable list of destinations.
-- Allows users to click on a destination to view more details.
-- Includes navigation for moving back to continent selection or cycling through other continents.
+All destination and continent data is derived from a single source of truth under `src/data/destinations/`:
 
-### Destination Detail Pop-up/Modal
-- Provides in-depth information about a specific destination, including images and expandable detail sections.
-- Designed for easy dismissal to return to the continent's destination list.
+- `src/data/destinations/original.ts` — Core destination dataset.
+- `src/data/destinations/extras-ai.ts` — Extended destination entries completing the 100 destinations.
+- `src/data/destinations/index.ts` — Merges `original.ts` and `extras-ai.ts`, providing the unified dataset used across static routes, JSON endpoints, and UI components.
 
 ## Technology Stack
 
-- **Frontend Framework:** Astro
+- **Framework:** [Astro](https://astro.build/) (Static Site Generation)
 - **Language:** TypeScript
-- **Output:** Static Site Generation
+- **Tooling:** ESLint, Prettier, `@astrojs/check`, `@astrojs/sitemap`
 
-## Key UI Components
+## Key Components
 
-- `TitleComponent`: For main titles.
-- `FullMapComponent`: For interactive world maps (global and continent-specific).
-- `BtnComponent`: General-purpose buttons like "Start Exploring".
-- `BtnContinent`: Interactive buttons/labels for continent selection.
-- `BtnSelectorCity`: List items for individual cities/destinations.
-
-## Design & Development Considerations
-
-- **Responsiveness:** The application is designed to be fully responsive, ensuring optimal viewing and interaction across desktop, tablet, and mobile devices.
-- **Accessibility:** Adherence to accessibility standards, including semantic HTML and keyboard navigation, is a core principle.
-- **Performance:** Leveraging static site generation and optimizing assets (e.g., WebP images, lazy loading) to ensure fast load times and a smooth user experience.
+- `TitleComponent.astro` — Main display title.
+- `FullMapComponent.astro` — Interactive world map for continent navigation.
+- `BtnContinent.astro` — Styled navigation button for continents and primary actions.
+- `PointerContinent.astro` — Continent map pin/pointer indicator.
+- `Seo.astro` — Canonical, Open Graph, and Twitter meta tags.
 
 ## Getting Started
 
-(Further instructions on how to set up the project locally, install dependencies, and run the development server would typically go here.)
+Install dependencies and run the development server:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Build and type-check the static site:
+
+```bash
+pnpm build
+```
+
+Preview the production build or run linting:
+
+```bash
+pnpm preview
+pnpm lint
+```
 
 ## Project Structure
 
-(A brief overview of the project's directory structure can be added here.)
+```text
+src/
+├── assets/svg/          # Social icons (ig-icon.svg, linkedIn-icon.svg)
+├── components/          # Astro UI and SEO components
+├── constants/           # World map constants
+├── data/destinations/   # Single source of truth (original.ts, extras-ai.ts, index.ts)
+├── layouts/             # Layout.astro & MainLayout.astro
+├── pages/               # Astro static routes & JSON endpoints
+├── styles/              # Global, module, and transition stylesheets
+├── types/               # TypeScript definitions
+└── utils/               # Web components, parsers, and view transition helpers
+```
+
+## Design Credit
+
+Visual design by **Anell Velazquez** ([LinkedIn](https://www.linkedin.com/in/anellvelazquez/) · [Instagram](https://www.instagram.com/anell.design/)).

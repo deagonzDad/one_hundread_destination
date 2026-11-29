@@ -1,5 +1,9 @@
 class BtnContinentWebComponent extends HTMLAnchorElement {
   connectedCallback() {
+    this.measureAndDispatch();
+  }
+
+  measureAndDispatch() {
     const keyAbbr = this.dataset.continentAbbr;
     const textSpan = this.querySelector(".btn--text") as HTMLAnchorElement;
     if (keyAbbr && textSpan) {
@@ -21,4 +25,12 @@ class BtnContinentWebComponent extends HTMLAnchorElement {
 
 customElements.define("btn-continent-extend", BtnContinentWebComponent, {
   extends: "a",
+});
+
+document.addEventListener("astro:page-load", () => {
+  document
+    .querySelectorAll<BtnContinentWebComponent>('a[is="btn-continent-extend"]')
+    .forEach((btn) => {
+      btn.measureAndDispatch();
+    });
 });

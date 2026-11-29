@@ -10,11 +10,13 @@ interface Props {
   title: string;
   description?: string;
   image?: string | undefined;
+  canonical?: URL | string | undefined;
 }
 const {
   title,
   image = "/images/places/FullMap.webp",
   description = "A journey to 100 dream destinations.",
+  canonical = Astro.url,
 } = Astro.props;
 ---
 
@@ -29,7 +31,7 @@ const {
     <Seo
       title={title}
       description={description}
-      url={Astro.url}
+      url={canonical}
       image={image}
     />
     <slot name="head" />

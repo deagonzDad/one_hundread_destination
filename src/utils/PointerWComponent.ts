@@ -15,9 +15,10 @@ export class HTMLPointerElement extends HTMLElement {
   ) {
     switch (name) {
       case "data-x":
-        break;
       case "data-y":
-        this._updatePoint();
+        if (this.dataset.x && this.dataset.y) {
+          this._updatePoint();
+        }
         break;
       case "data-img-src":
         break;

@@ -28,6 +28,7 @@ export interface PlaceInfo {
   farForMe: number;
   placesToVisit: PlaceToVisit[];
   coords: PlacePoint;
+  image?: string;
 }
 
 export interface Places {

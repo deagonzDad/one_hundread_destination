@@ -4,68 +4,112 @@ import type {
 } from "astro";
 
 const KeyFrameNames = {
-  zoomOut: "animation-zoom-out",
-  // textFadeOut: "text-fade-out",
-  textMoveUpper: "text-move-upper",
-  textDisappear: "text-disappear",
+  fadeIn: "vt-fade-in",
+  fadeOut: "vt-fade-out",
+  homeMapOut: "vt-home-map-out",
+  homeMapIn: "vt-home-map-in",
+  headerIn: "vt-header-in",
+  headerOut: "vt-header-out",
+  contentForwardOld: "vt-content-forward-old",
+  contentForwardNew: "vt-content-forward-new",
+  contentBackOld: "vt-content-back-old",
+  contentBackNew: "vt-content-back-new",
 } as const;
 
-const IndexLayoutTransition: TransitionAnimationPair = {
+const EASE_OUT_EXPO = "cubic-bezier(0.22, 1, 0.36, 1)";
+const EASE_IN_OUT = "cubic-bezier(0.4, 0, 0.2, 1)";
+
+const HomeStageForward: TransitionAnimationPair = {
   old: {
-    name: KeyFrameNames.zoomOut,
+    name: KeyFrameNames.homeMapOut,
     duration: "300ms",
-    easing: "ease-in",
+    easing: EASE_IN_OUT,
+    fillMode: "both",
   },
   new: {
-    name: KeyFrameNames.zoomOut,
-    duration: "300ms",
-    easing: "ease-in-out",
-    direction: "reverse",
+    name: KeyFrameNames.homeMapIn,
+    duration: "340ms",
+    easing: EASE_OUT_EXPO,
+    fillMode: "both",
   },
 };
+
 export const IndexLayoutAnimation: TransitionDirectionalAnimations = {
-  forwards: IndexLayoutTransition,
-  backwards: IndexLayoutTransition,
+  forwards: HomeStageForward,
+  backwards: HomeStageForward,
 };
 
-const TextTransition: TransitionAnimationPair = {
-  //this is to return to the old page <== goForward()
-  //for the new page(next page) ->  old page(old page(goForward or goBack))
-  old: [],
-  // {
-  //   name: KeyFrameNames.textDisappear,
-  //   duration: "2s",
-  //   easing: "ease-in",
-  // },
-  // this is to return to the new page <== goBack() it'll work
-  // for the old page(recent page) -> new page(next page(goForward or goBack))
+const TextCrossfade: TransitionAnimationPair = {
+  old: {
+    name: KeyFrameNames.fadeOut,
+    duration: "260ms",
+    easing: EASE_IN_OUT,
+    fillMode: "both",
+  },
   new: {
-    //backward
-    name: KeyFrameNames.textMoveUpper,
+    name: KeyFrameNames.fadeIn,
     duration: "300ms",
-    easing: "ease-in-out",
-    direction: "reverse",
+    easing: EASE_OUT_EXPO,
+    fillMode: "both",
   },
 };
 
-const TextTransitionUpper: TransitionAnimationPair = {
-  old: [],
-  // {
-  //   name: KeyFrameNames.textMoveUpper, //this when u => goForward()
-  //   duration: "2s",
-  //   easing: "ease-out",
-  // },
-  // this is to return to the new page <=< goBack() it'll work
-  // for the old page(recent page) -> new page(next page(goForward or goBack))
-  new: [],
-  // {
-  //   name: KeyFrameNames.textDisappear,
-  //   duration: "2s",
-  //   easing: "ease-in-out",
-  //   direction: "reverse",
-  // },
-};
 export const TextAnimationMix: TransitionDirectionalAnimations = {
-  forwards: TextTransition,
-  backwards: TextTransitionUpper,
+  forwards: TextCrossfade,
+  backwards: TextCrossfade,
+};
+
+const HeaderTransition: TransitionAnimationPair = {
+  old: {
+    name: KeyFrameNames.headerOut,
+    duration: "260ms",
+    easing: EASE_IN_OUT,
+    fillMode: "both",
+  },
+  new: {
+    name: KeyFrameNames.headerIn,
+    duration: "320ms",
+    easing: EASE_OUT_EXPO,
+    fillMode: "both",
+  },
+};
+
+export const HeaderAnimation: TransitionDirectionalAnimations = {
+  forwards: HeaderTransition,
+  backwards: HeaderTransition,
+};
+
+const ContentForward: TransitionAnimationPair = {
+  old: {
+    name: KeyFrameNames.contentForwardOld,
+    duration: "280ms",
+    easing: EASE_IN_OUT,
+    fillMode: "both",
+  },
+  new: {
+    name: KeyFrameNames.contentForwardNew,
+    duration: "340ms",
+    easing: EASE_OUT_EXPO,
+    fillMode: "both",
+  },
+};
+
+const ContentBackward: TransitionAnimationPair = {
+  old: {
+    name: KeyFrameNames.contentBackOld,
+    duration: "280ms",
+    easing: EASE_IN_OUT,
+    fillMode: "both",
+  },
+  new: {
+    name: KeyFrameNames.contentBackNew,
+    duration: "340ms",
+    easing: EASE_OUT_EXPO,
+    fillMode: "both",
+  },
+};
+
+export const PageContentAnimation: TransitionDirectionalAnimations = {
+  forwards: ContentForward,
+  backwards: ContentBackward,
 };

@@ -1,0 +1,285 @@
+---
+import PointerContinent from "src/components/PointerContinent.astro";
+import { POSITION_NAME_MAP } from "@constants/worldMapConstants";
+import { ALL_DESTINATIONS } from "src/data/destinations";
+import { getContinentKey, slugifyCity } from "@utils/urlGenerator";
+import MainLayout from "src/layouts/MainLayout.astro";
+
+export async function getStaticPaths() {
+  return ALL_DESTINATIONS.map((destination) => {
+    const continentKey = getContinentKey(destination.continent);
+    if (!continentKey) {
+      throw new Error(
+        `Unknown continent "${destination.continent}" for destination "${destination.city}"`,
+      );
+    }
+
+    const continentMeta =
+      POSITION_NAME_MAP[continentKey as keyof typeof POSITION_NAME_MAP];
+    const citySlug = slugifyCity(destination.city);
+
+    return {
+      params: {
+        continent: continentKey,
+        city: citySlug,
+      },
+      props: {
+        destination,
+        continentKey,
+        continentDisplayName: continentMeta.name,
+      },
+    };
+  });
+}
+
+const { destination, continentKey, continentDisplayName } = Astro.props;
+const title = `${destination.city}, ${destination.country} - 100 Destinations`;
+const attractionsSummary = destination.placesToVisit
+  .map((place) => place.placeName)
+  .join(", ");
+const description = `Explore ${destination.city}, ${destination.country} in ${continentDisplayName}. Discover top attractions including ${attractionsSummary}.`;
+const citySlug = slugifyCity(destination.city);
+const hasCustomImage = Boolean(destination.image);
+const image = destination.image || `/images/places/${citySlug}.webp`;
+---
+
+<MainLayout {title} {description} {image} canonical={Astro.url}>
+  <place-component
+    class="main-body"
+    data-place={destination.city}
+    data-country={destination.country}
+    data-continent={destination.continent}
+    data-continent-key={continentKey}
+    data-x={destination.coords.x}
+    data-y={destination.coords.y}
+  >
+    <div class="element-ctn ctn-left">
+      <div class="main-card">
+        <h1 class="city-heading">{destination.city}</h1>
+        <div class="place-image">
+          <img
+            src={image}
+            id="placeImg"
+            alt={`${destination.city}, ${destination.country}`}
+            data-ai-generated={hasCustomImage ? "false" : "true"}
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="places-header">
+          <h2 class="places-heading" id="placesHeading">Places to visit</h2>
+          <button
+            type="button"
+            class="scroller-toggle-btn"
+            id="placesToggleBtn"
+            aria-pressed="false"
+            aria-controls="placesScroll"
+          >
+            Pause
+          </button>
+        </div>
+        <div
+          class="data-ctn"
+          id="placesScroll"
+          aria-labelledby="placesHeading"
+        >
+          <div
+            class="scroller__inner"
+            style={`--width-card:220px;--quantity:${destination.placesToVisit.length};`}
+          >
+            {
+              destination.placesToVisit.map(
+                ({ placeName, description: placeDesc }, idx) => (
+                  <details
+                    class="accordion-item"
+                    style={`--position: ${idx + 1}`}
+                    open
+                  >
+                    <summary class="accordion-header">
+                      <h3 class="place-card-title">{placeName}</h3>
+                    </summary>
+                    <div class="accordion-content">
+                      <p>{placeDesc}</p>
+                    </div>
+                  </details>
+                ),
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="element-ctn">
+      <div class="card-main-ctn" id="selectorCityCtn"></div>
+      <div class="img-ctn">
+        <PointerContinent customId="continentImg" />
+      </div>
+    </div>
+  </place-component>
+</MainLayout>
+
+<style>
+  .main-body {
+    display: flex;
+    height: 100%;
+    flex-direction: row;
+  }
+  .element-ctn {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+  }
+  .ctn-left {
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .main-card {
+    display: flex;
+    background-color: white;
+    color: #1a1a1a;
+    height: 80%;
+    width: 80%;
+    border-radius: 60px;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 3rem;
+  }
+  .city-heading {
+    font-size: clamp(2.2rem, 2.5vw, 3.2rem);
+    line-height: 1.15;
+    margin: 0 0 1.2rem 0;
+    color: #1a1a1a;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .place-image {
+    flex: 1;
+    min-height: 14rem;
+    width: 100%;
+    background-color: black;
+    border-radius: 60px;
+    overflow: hidden;
+    position: relative;
+  }
+  #placeImg {
+    width: 100%;
+    height: 100%;
+    top: 50%;
+    left: 50%;
+    position: absolute;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+  }
+  #placeImg.is-fallback {
+    object-fit: contain;
+  }
+  .places-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.8rem;
+    flex-shrink: 0;
+  }
+  .places-heading {
+    font-size: clamp(1.8rem, 2vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0;
+    color: #1a1a1a;
+    letter-spacing: 0.04em;
+  }
+  .scroller-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    background-color: #732d91;
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 0.5rem 1.4rem;
+    font-family: inherit;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .scroller-toggle-btn:hover {
+    background-color: #5b2273;
+  }
+  .scroller-toggle-btn:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+  .data-ctn {
+    flex: 1;
+    min-height: 18rem;
+    display: flex;
+    width: 100%;
+    align-items: start;
+    padding-top: 0.8rem;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 10% 90%,
+      transparent
+    );
+  }
+  .place--image,
+  .data--ctn {
+    display: flex;
+  }
+  .card-main-ctn {
+    display: flex;
+    height: 15%;
+    width: 100%;
+  }
+  .img-ctn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80%;
+  }
+  #continentImg {
+    background-color: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .data-ctn {
+      mask-image: none;
+      -webkit-mask-image: none;
+      overflow-x: auto;
+      overflow-y: auto;
+    }
+  }
+  @media (max-width: 1000px) {
+    .main-body {
+      flex-direction: column;
+      height: auto;
+    }
+    .element-ctn {
+      width: 100%;
+    }
+    .ctn-left {
+      height: auto;
+    }
+    .main-card {
+      height: auto;
+      min-height: 45rem;
+      overflow: hidden;
+    }
+    .card-main-ctn {
+      height: 30%;
+    }
+  }
+</style>
+
+<script>
+  import "@utils/PlaceWComponent";
+</script>

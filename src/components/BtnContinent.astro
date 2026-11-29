@@ -6,21 +6,25 @@ interface Props extends HTMLAttributes<"a"> {
   keyAbbr?: string;
 }
 import { generateUrl } from "../utils/urlGenerator";
-const { href, text, keyAbbr } = Astro.props;
+const { href, text, keyAbbr, class: className, ...rest } = Astro.props;
 const generatedHref = generateUrl(href);
 ---
 
 <a
-  class="btn--button"
+  class:list={["btn--button", className]}
   href={generatedHref}
   data-continent-abbr={keyAbbr}
-  is="btn-continent-extend"><span class="btn--text">{text}</span></a
+  is="btn-continent-extend"
+  {...rest}><span class="btn--text">{text}</span></a
 >
 
 <style>
   .btn--button {
     cursor: pointer;
     display: flex;
+    min-width: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
     border-radius: 10rem;
     border-width: 0.1rem;
     border-color: white;
@@ -31,10 +35,35 @@ const generatedHref = generateUrl(href);
     align-items: center;
     justify-content: center;
     vertical-align: middle;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn--button:hover {
     background-color: #add8e6; /* Light blue */
     border-color: #0000cd; /* Dark blue */
+    transform: translateY(-2px);
+  }
+  .btn--button:active {
+    transform: scale(0.98);
+  }
+  .btn--button:focus-visible {
+    outline: 0.3rem solid #fff;
+    outline-offset: 0.3rem;
+    background-color: rgba(173, 216, 230, 0.25);
+    border-color: #add8e6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn--button {
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
+    .btn--button:hover,
+    .btn--button:active {
+      transform: none;
+    }
   }
   .btn--text {
     font-size: 3rem;

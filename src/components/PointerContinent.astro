@@ -6,7 +6,14 @@ const { customId } = Astro.props;
 ---
 
 <pointer-element class="pointer-ctn" id={customId}>
-  <img src="" class="pointer-img" id="pointerImg" />
+  <img
+    src=""
+    alt=""
+    class="pointer-img"
+    id="pointerImg"
+    loading="lazy"
+    decoding="async"
+  />
   <svg
     width="100%"
     height="100%"
@@ -21,20 +28,58 @@ const { customId } = Astro.props;
         --circle-center-y: -10;
         --circle-radio: 40px;
       }
+      @keyframes pin-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          fill-opacity: 0.65;
+        }
+        50% {
+          transform: scale(1.22);
+          fill-opacity: 0.25;
+        }
+      }
       #mainCircle {
         cx: var(--circle-center-x);
         cy: var(--circle-center-y);
         r: calc(var(--circle-radio) * 2);
         fill: red;
-        fill-opacity: 0.7;
+        fill-opacity: 0.65;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pin-pulse 2.4s ease-in-out infinite;
+        transition:
+          cx 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          cy 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
       #blurCircle {
         cx: var(--circle-center-x);
         cy: var(--circle-center-y);
         r: var(--circle-radio);
         fill: #ff0000;
-        fill-opacity: 0.7;
+        fill-opacity: 0.75;
         filter: url(#blur-effect);
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          cx 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          cy 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.2s ease;
+      }
+      .pointer-svg:hover #blurCircle {
+        transform: scale(1.12);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #mainCircle {
+          animation: none;
+          transition: none;
+        }
+        #blurCircle {
+          transition: none;
+        }
+        .pointer-svg:hover #blurCircle {
+          transform: none;
+        }
       }
     </style>
     <defs>

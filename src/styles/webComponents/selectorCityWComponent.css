@@ -1,17 +1,49 @@
 :host {
   width: 100%;
-  display: flex;
-  align-items: center;
-  padding: 1rem 2rem;
+  display: block;
   border-radius: 1rem;
   box-shadow: 0 0 1rem 0.5rem rgba(255, 255, 255, 0.1) inset;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
   margin: 1rem 0;
   box-sizing: border-box;
 }
 :host(:hover) {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 1rem 0.5rem rgba(255, 255, 255, 0.16) inset,
+    0 6px 16px rgba(0, 0, 0, 0.35);
+}
+:host(:active) {
+  transform: scale(0.98);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: background-color 0.2s ease;
+  }
+  :host(:hover),
+  :host(:active) {
+    transform: none;
+  }
+}
+.selector-city-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+  border-radius: inherit;
+}
+.selector-city-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 #weather-ctn {
   flex: 1;

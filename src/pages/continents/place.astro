@@ -15,10 +15,37 @@ const image = `/images/places/image.webp`;
   <place-component class="main-body">
     <div class="element-ctn ctn-left">
       <div class="main-card">
+        <h1 class="city-heading" id="cityHeading">{place}</h1>
         <div class="place-image">
-          <img src="/images/places/image.webp" id="placeImg" alt="continent" />
+          <img
+            src="/images/places/image.webp"
+            id="placeImg"
+            alt={
+              place
+                ? `${place}${continent ? `, ${continent}` : ""}`
+                : "Destination"
+            }
+            class="is-fallback"
+            decoding="async"
+          />
         </div>
-        <div class="data-ctn" id="placesScroll"></div>
+        <div class="places-header">
+          <h2 class="places-heading" id="placesHeading">Places to visit</h2>
+          <button
+            type="button"
+            class="scroller-toggle-btn"
+            id="placesToggleBtn"
+            aria-pressed="false"
+            aria-controls="placesScroll"
+          >
+            Pause
+          </button>
+        </div>
+        <div
+          class="data-ctn"
+          id="placesScroll"
+          aria-labelledby="placesHeading"
+        ></div>
       </div>
     </div>
     <div class="element-ctn">
@@ -49,6 +76,7 @@ const image = `/images/places/image.webp`;
   .main-card {
     display: flex;
     background-color: white;
+    color: #1a1a1a;
     height: 80%;
     width: 80%;
     border-radius: 60px;
@@ -56,8 +84,17 @@ const image = `/images/places/image.webp`;
     box-sizing: border-box;
     padding: 3rem;
   }
+  .city-heading {
+    font-size: clamp(2.2rem, 2.5vw, 3.2rem);
+    line-height: 1.15;
+    margin: 0 0 1.2rem 0;
+    color: #1a1a1a;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
   .place-image {
     flex: 1;
+    min-height: 14rem;
     width: 100%;
     background-color: black;
     border-radius: 60px;
@@ -70,15 +107,59 @@ const image = `/images/places/image.webp`;
     top: 50%;
     left: 50%;
     position: absolute;
-    object-fit: contain;
+    object-fit: cover;
     transform: translate(-50%, -50%);
+  }
+  #placeImg.is-fallback {
+    object-fit: contain;
+  }
+  .places-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.8rem;
+    flex-shrink: 0;
+  }
+  .places-heading {
+    font-size: clamp(1.8rem, 2vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0;
+    color: #1a1a1a;
+    letter-spacing: 0.04em;
+  }
+  .scroller-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    background-color: #732d91;
+    color: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 0.5rem 1.4rem;
+    font-family: inherit;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .scroller-toggle-btn:hover {
+    background-color: #5b2273;
+  }
+  .scroller-toggle-btn:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
   }
   .data-ctn {
     flex: 1;
+    min-height: 18rem;
     display: flex;
     width: 100%;
     align-items: start;
-    padding-top: 3rem;
+    padding-top: 0.8rem;
     overflow: hidden;
     mask-image: linear-gradient(
       to right,
@@ -108,15 +189,28 @@ const image = `/images/places/image.webp`;
     height: 100%;
     object-fit: contain;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .data-ctn {
+      mask-image: none;
+      -webkit-mask-image: none;
+      overflow-x: auto;
+      overflow-y: auto;
+    }
+  }
   @media (max-width: 1000px) {
     .main-body {
       flex-direction: column;
+      height: auto;
     }
     .element-ctn {
       width: 100%;
     }
+    .ctn-left {
+      height: auto;
+    }
     .main-card {
-      height: 40rem;
+      height: auto;
+      min-height: 45rem;
       overflow: hidden;
     }
     .card-main-ctn {
