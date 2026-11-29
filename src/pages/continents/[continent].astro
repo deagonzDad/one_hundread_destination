@@ -435,6 +435,7 @@ const image = `/images/continents/${continentImg}.webp`;
 
   @media screen and (max-width: 1000px) {
     .main-body {
+      height: auto;
       grid-template-columns: minmax(0%, 100%);
       grid-template-rows: auto 1fr;
     }
@@ -446,7 +447,16 @@ const image = `/images/continents/${continentImg}.webp`;
     }
     .card-ctn {
       align-content: flex-start;
-      height: 100%;
+      height: auto;
+    }
+    .card-body {
+      height: auto;
+      overflow: visible;
+    }
+    .card-body-ctn {
+      height: auto;
+      overflow-y: visible;
+      overscroll-behavior: auto;
     }
   }
 </style>
