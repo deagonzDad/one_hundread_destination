@@ -7,6 +7,21 @@ const description =
   "Choose a continent to begin your journey. Discover unique places and cultures from around the globe on our interactive world map.";
 ---
 
-<MainLayout {title} {description} backHref="/" backLabel="Back to Home">
+<MainLayout {title} {description} backHref="/" backLabel="Home">
+  <h1 class="sr-only">Explore Continents</h1>
   <FullMapComponent />
 </MainLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

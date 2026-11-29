@@ -8,12 +8,7 @@ import {
   GetJson,
   slugifyCity,
 } from "./urlGenerator";
-import {
-  generateRandomNumber,
-  randomColorGen,
-  randomIndexGen,
-  validCircles,
-} from "./RandomFiller";
+import { getCityMotif } from "./RandomFiller";
 import { SetDataAttributes } from "./DataParsers";
 import "@utils/SelectorCityWComponent";
 import type { Places } from "src/types/continents";
@@ -147,24 +142,18 @@ class HTMLPlaceElement extends HTMLElement {
   private _setSelectorCity() {
     const selectorCtn = this.querySelector(Selectors.SELECTOR_CITY);
     if (selectorCtn) {
-      const mainColor = randomColorGen();
-      const secondaryColor = randomColorGen();
-      const randomNumberTemp = generateRandomNumber();
+      const motif = getCityMotif(this.place ?? "");
       const selectorCity = document.createElement("selector-city");
-      const continentForUrl = this.dataset.continentKey ?? this.continent ?? "";
       SetDataAttributes(selectorCity, {
         placeKey: this.place ?? "",
         countryKey: this.country?.toLowerCase().replace(/\s/g, "-") ?? "",
         continentName: this.continent ?? "",
         placeName: this.country ?? "",
-        href: continentForUrl
-          ? generateUrl(`/continents/${continentForUrl}/`)
-          : "",
-        weather: "test",
-        firstLineMain: mainColor,
-        firstLineSecondary: secondaryColor,
-        secondLine: `${randomNumberTemp}`,
-        thirdLine: `${validCircles[randomIndexGen()]}`,
+        staticBadge: "true",
+        firstLineMain: motif.mainColor,
+        firstLineSecondary: motif.secondaryColor,
+        secondLine: `${motif.dotPattern}`,
+        thirdLine: motif.ring,
       });
       selectorCtn.replaceChildren(selectorCity);
     }
@@ -313,10 +302,15 @@ class HTMLPlaceElement extends HTMLElement {
     if (!this._scroller) {
       return;
     }
-    if (this._isUserPaused || this._isHoverPaused || this._isFocusPaused) {
+    if (this._isUserPaused || this._isFocusPaused) {
       this._scroller.setAttribute("data-paused", "true");
     } else {
       this._scroller.removeAttribute("data-paused");
+    }
+    if (this._isHoverPaused) {
+      this._scroller.setAttribute("data-hover-paused", "true");
+    } else {
+      this._scroller.removeAttribute("data-hover-paused");
     }
   }
 
@@ -459,6 +453,10 @@ class HTMLPlaceElement extends HTMLElement {
         to {
           left: calc(var(--width-card) * -1);
         }
+      }
+
+      #placesScroll[data-hover-paused="true"] .accordion-item {
+        animation-play-state: paused;
       }
 
       #placesScroll[data-paused="true"] {

@@ -8,7 +8,7 @@ import BtnContinent from "src/components/BtnContinent.astro";
   description="The destination you are looking for could not be found. Return home or explore the world map."
 >
   <section class="not-found">
-    <h2 class="code">404</h2>
+    <h1 class="code">404</h1>
     <p class="subtitle">Destination Not Found</p>
     <p class="message">
       The route you followed is not on our map. Head back home or explore the
@@ -16,7 +16,7 @@ import BtnContinent from "src/components/BtnContinent.astro";
     </p>
     <div class="actions">
       <BtnContinent href="/" text="Back Home" />
-      <BtnContinent href="continents/" text="World Map" />
+      <BtnContinent href="/continents/" text="World Map" />
     </div>
   </section>
 </MainLayout>
@@ -48,12 +48,12 @@ import BtnContinent from "src/components/BtnContinent.astro";
   }
 
   .message {
-    font-size: 2rem;
-    opacity: 0.8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.6rem;
+    opacity: 0.85;
     max-width: 52rem;
     margin: 0;
-    letter-spacing: 0.04em;
-    line-height: 1.3;
+    line-height: 1.5;
   }
 
   .actions {

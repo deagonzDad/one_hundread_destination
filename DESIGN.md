@@ -65,7 +65,7 @@ components:
     padding: "0.2rem 3rem"
   button-continent-hover:
     backgroundColor: "{colors.horizon-mist}"
-    textColor: "{colors.chalk-white}"
+    textColor: "{colors.obsidian-canvas}"
   button-nav:
     backgroundColor: "{colors.chalk-white}"
     textColor: "{colors.obsidian-canvas}"

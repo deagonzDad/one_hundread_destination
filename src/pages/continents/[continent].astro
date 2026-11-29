@@ -6,12 +6,7 @@ import {
   generateUrl,
   getContinentKey,
 } from "@utils/urlGenerator";
-import {
-  generateRandomNumber,
-  randomColorGen,
-  randomIndexGen,
-  validCircles,
-} from "@utils/RandomFiller";
+import { getCityMotif } from "@utils/RandomFiller";
 
 import MainLayout from "src/layouts/MainLayout.astro";
 
@@ -58,7 +53,7 @@ const image = `/images/continents/${continentImg}.webp`;
   description={`Discover the best places to visit in ${name}. Plan your next adventure with our guide to ${name}'s top attractions.`}
   image={image}
   backHref="/continents/"
-  backLabel="Back to World Map"
+  backLabel="World Map"
 >
   <article
     class="main-body"
@@ -114,23 +109,28 @@ const image = `/images/continents/${continentImg}.webp`;
           <div class="card-body">
             <div class="card-body-ctn" id="card-body-ctn">
               {
-                destinations.map((item, index) => (
-                  <selector-city
-                    data-place-key={item.city}
-                    data-country-key={item.country
-                      .toLowerCase()
-                      .replace(/\s/g, "-")}
-                    data-continent-name={continentImg}
-                    data-place-name={item.country}
-                    data-href={generateDestinationUrl(continentName, item.city)}
-                    data-weather="test"
-                    data-first-line-main={randomColorGen()}
-                    data-first-line-secondary={randomColorGen()}
-                    data-second-line={`${generateRandomNumber()}`}
-                    data-third-line={`${validCircles[randomIndexGen()]}`}
-                    style={`--item-index: ${Math.min(index, 12)}`}
-                  />
-                ))
+                destinations.map((item, index) => {
+                  const motif = getCityMotif(item.city);
+                  return (
+                    <selector-city
+                      data-place-key={item.city}
+                      data-country-key={item.country
+                        .toLowerCase()
+                        .replace(/\s/g, "-")}
+                      data-continent-name={continentImg}
+                      data-place-name={item.country}
+                      data-href={generateDestinationUrl(
+                        continentName,
+                        item.city,
+                      )}
+                      data-first-line-main={motif.mainColor}
+                      data-first-line-secondary={motif.secondaryColor}
+                      data-second-line={`${motif.dotPattern}`}
+                      data-third-line={motif.ring}
+                      style={`--item-index: ${Math.min(index, 12)}`}
+                    />
+                  );
+                })
               }
             </div>
           </div>

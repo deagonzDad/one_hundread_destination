@@ -2,7 +2,7 @@
 import PointerContinent from "src/components/PointerContinent.astro";
 import { POSITION_NAME_MAP } from "@constants/worldMapConstants";
 import { ALL_DESTINATIONS } from "src/data/destinations";
-import { getContinentKey, slugifyCity } from "@utils/urlGenerator";
+import { getContinentKey, slugifyCity, generateUrl } from "@utils/urlGenerator";
 import MainLayout from "src/layouts/MainLayout.astro";
 
 export async function getStaticPaths() {
@@ -49,7 +49,7 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
   {image}
   canonical={Astro.url}
   backHref={`/continents/${continentKey}/`}
-  backLabel={`Back to ${continentDisplayName}`}
+  backLabel={continentDisplayName}
 >
   <place-component
     class="main-body"
@@ -119,7 +119,11 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     <div class="element-ctn">
       <div class="card-main-ctn" id="selectorCityCtn"></div>
       <div class="img-ctn">
-        <PointerContinent customId="continentImg" />
+        <PointerContinent
+          customId="continentImg"
+          imgSrc={generateUrl(`/images/continents/${destination.continent}.webp`)}
+          altDesc={`Map of ${continentDisplayName} highlighting ${destination.city}`}
+        />
       </div>
     </div>
   </place-component>
@@ -235,10 +239,6 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
       black 10% 90%,
       transparent
     );
-  }
-  .place--image,
-  .data--ctn {
-    display: flex;
   }
   .card-main-ctn {
     display: flex;

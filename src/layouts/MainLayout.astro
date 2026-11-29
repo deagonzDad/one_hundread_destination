@@ -1,6 +1,4 @@
 ---
-import "@styles/global.css";
-import "@fontsource/bebas-neue";
 import Layout from "./Layout.astro";
 import TitleComponent from "src/components/TitleComponent.astro";
 import {
@@ -42,6 +40,7 @@ const {
     </div>
     <nav aria-label="Primary navigation">
       <div class="social-links">
+        <span class="credit-label">Design by Anell Velazquez</span>
         <a
           href="https://www.linkedin.com/in/anellvelazquez/"
           aria-label="Design by Anell Velazquez on LinkedIn"
@@ -76,10 +75,11 @@ const {
       <a
         class="nav-button"
         href={generateUrl(backHref)}
-        aria-label={backLabel}
-        title={backLabel}
+        aria-label={`Back to ${backLabel}`}
+        title={`Back to ${backLabel}`}
       >
         <span class="material-icons" aria-hidden="true">arrow_back</span>
+        <span class="nav-button-label">{backLabel}</span>
       </a>
     </nav>
   </header>
@@ -115,6 +115,7 @@ const {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.6rem;
     min-width: 44px;
     min-height: 44px;
     box-sizing: border-box;
@@ -122,11 +123,13 @@ const {
     background-color: #fff;
     color: #000;
     border: 1px solid #fff;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 1.2rem;
     border-radius: 5px;
     cursor: pointer;
     font-family: inherit;
     font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
     transition:
       background-color 0.3s,
       color 0.3s,
@@ -157,7 +160,14 @@ const {
   .social-links {
     padding-left: 2rem;
     display: flex;
+    align-items: center;
     gap: 1rem;
+  }
+  .credit-label {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.72);
+    white-space: nowrap;
   }
   .social-links a {
     display: flex;

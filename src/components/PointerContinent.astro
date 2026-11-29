@@ -1,14 +1,16 @@
 ---
 interface Props {
   customId: string;
+  imgSrc?: string;
+  altDesc?: string;
 }
-const { customId } = Astro.props;
+const { customId, imgSrc = "", altDesc = "" } = Astro.props;
 ---
 
 <pointer-element class="pointer-ctn" id={customId}>
   <img
-    src=""
-    alt=""
+    src={imgSrc}
+    alt={altDesc}
     class="pointer-img"
     id="pointerImg"
     decoding="async"

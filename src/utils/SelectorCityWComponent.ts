@@ -1,5 +1,5 @@
 import styles from "@styles/webComponents/selectorCityWComponent.css?raw";
-import { generateDestinationUrl, generateUrl } from "@utils/urlGenerator";
+import { generateDestinationUrl } from "@utils/urlGenerator";
 import { getPositiveInteger } from "@utils/DataParsers";
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
@@ -24,7 +24,6 @@ class HTMLPlaceElement extends HTMLElement {
   private placeName: baseDataset;
   private placeKey: baseDataset;
   private continentName: baseDataset;
-  private weatherType: baseDataset;
   private firstLineMain: baseDataset;
   private firstLineSecondary: baseDataset;
   private secondLine: number | null = null;
@@ -37,7 +36,6 @@ class HTMLPlaceElement extends HTMLElement {
 
     this.shadowRoot!.innerHTML = `
     <a class="selector-city-link" id="city-link" href="#">
-      <div class="flex-item" id="weather-ctn" aria-hidden="true"></div>
       <div class="flex-item item-2">
         <div id="title-ctn">
         </div>
@@ -64,7 +62,6 @@ class HTMLPlaceElement extends HTMLElement {
     this.placeName = this.dataset.placeName;
     this.placeKey = this.dataset.placeKey;
     this.continentName = this.dataset.continentName;
-    this.weatherType = this.dataset.weather;
     this.firstLineMain = this.dataset.firstLineMain;
     this.firstLineSecondary = this.dataset.firstLineSecondary;
     this.secondLine = getPositiveInteger(this.dataset.secondLine);
@@ -75,9 +72,6 @@ class HTMLPlaceElement extends HTMLElement {
     const cityLink = this.shadowRoot!.querySelector(
       "#city-link",
     ) as HTMLAnchorElement;
-    const imgDivCtn = this.shadowRoot!.querySelector(
-      "#weather-ctn",
-    ) as HTMLDivElement;
     const textDivCtn = this.shadowRoot!.querySelector(
       "#title-ctn",
     ) as HTMLDivElement;
@@ -92,8 +86,12 @@ class HTMLPlaceElement extends HTMLElement {
     ) as HTMLDivElement;
 
     if (cityLink) {
+      const isStatic = this.dataset.staticBadge === "true";
       const explicitHref = this.dataset.href;
-      if (explicitHref) {
+      if (isStatic) {
+        this.setAttribute("data-static", "true");
+        cityLink.removeAttribute("href");
+      } else if (explicitHref) {
         cityLink.href = explicitHref;
       } else if (this.continentName && this.placeKey) {
         cityLink.href = generateDestinationUrl(
@@ -106,23 +104,11 @@ class HTMLPlaceElement extends HTMLElement {
     }
 
     if (
-      this.weatherType &&
-      imgDivCtn &&
       textDivCtn &&
       firstLineDivCtn &&
       secondLineDivCtn &&
       thirdLineDivCtn
     ) {
-      const imgCtn = document.createElement("img") as HTMLImageElement;
-      imgCtn.src = generateUrl(
-        `/images/components/weather_${this.weatherType}.png`,
-      );
-      imgCtn.alt = "";
-      imgCtn.loading = "lazy";
-      imgCtn.decoding = "async";
-      imgCtn.classList.add("weather-img");
-      imgDivCtn.replaceChildren(imgCtn);
-
       const displayCountry =
         this.placeName || this.countryKey?.replace(/-/g, " ") || "";
       textDivCtn.innerHTML = `<p>${this.placeKey}</p><small>${displayCountry}</small>`;
