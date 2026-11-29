@@ -46,6 +46,23 @@ export class HTMLPointerElement extends HTMLElement {
     const imgCtn = this.querySelector("#pointerImg") as HTMLImageElement;
     const svgElement = this.querySelector("#pointerSvg") as SVGElement;
     if (imgCtn && svgElement) {
+      const nextSrc = this.dataset.imgSrc as string;
+      const nextAlt = this.dataset.altDesc as string;
+
+      if (
+        imgCtn.getAttribute("src") === nextSrc &&
+        imgCtn.complete &&
+        imgCtn.naturalWidth > 0
+      ) {
+        imgCtn.alt = nextAlt;
+        svgElement.setAttribute(
+          "viewBox",
+          `0 0 ${imgCtn.naturalWidth} ${imgCtn.naturalHeight}`,
+        );
+        imgCtn.classList.add("is-loaded");
+        return;
+      }
+
       imgCtn.onload = () => {
         // Use naturalWidth and naturalHeight to get the original image dimensions
         const originalWidth = imgCtn.naturalWidth;
@@ -67,8 +84,8 @@ export class HTMLPointerElement extends HTMLElement {
       };
 
       imgCtn.classList.remove("is-loaded");
-      imgCtn.src = this.dataset.imgSrc as string;
-      imgCtn.alt = this.dataset.altDesc as string;
+      imgCtn.src = nextSrc;
+      imgCtn.alt = nextAlt;
     }
   }
 }

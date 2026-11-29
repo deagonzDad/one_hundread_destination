@@ -1,6 +1,7 @@
 import styles from "@styles/webComponents/selectorCityWComponent.css?raw";
 import { generateDestinationUrl } from "@utils/urlGenerator";
 import { getPositiveInteger } from "@utils/DataParsers";
+import { CLIMATE_ICONS, type ClimateType } from "@utils/RandomFiller";
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
 
@@ -28,6 +29,8 @@ class HTMLPlaceElement extends HTMLElement {
   private firstLineSecondary: baseDataset;
   private secondLine: number | null = null;
   private thirdLine: ringKeys = "doubleRing";
+  private climate: ClimateType = "temperate";
+  private tempWidth: string = "60%";
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
@@ -36,11 +39,12 @@ class HTMLPlaceElement extends HTMLElement {
 
     this.shadowRoot!.innerHTML = `
     <a class="selector-city-link" id="city-link" href="#">
+      <div class="climate-icon" id="climate-icon" aria-hidden="true"></div>
       <div class="flex-item item-2">
         <div id="title-ctn">
         </div>
         <div class="charger-ctn" aria-hidden="true">
-          <div class="charger-main"></div>
+          <div class="charger-main" id="charger-main"></div>
         </div>
       </div>
       <div class="flex-item" id="first-line" aria-hidden="true"></div>
@@ -66,6 +70,9 @@ class HTMLPlaceElement extends HTMLElement {
     this.firstLineSecondary = this.dataset.firstLineSecondary;
     this.secondLine = getPositiveInteger(this.dataset.secondLine);
     this.thirdLine = (this.dataset.thirdLine as ringKeys) || "doubleRing";
+    const rawClimate = this.dataset.climate as ClimateType | undefined;
+    this.climate = rawClimate && rawClimate in CLIMATE_ICONS ? rawClimate : "temperate";
+    this.tempWidth = this.dataset.tempWidth || "60%";
   }
 
   private _createNewElements() {
@@ -84,6 +91,19 @@ class HTMLPlaceElement extends HTMLElement {
     const thirdLineDivCtn = this.shadowRoot!.querySelector(
       "#third-line",
     ) as HTMLDivElement;
+    const climateIconCtn = this.shadowRoot!.querySelector(
+      "#climate-icon",
+    ) as HTMLDivElement;
+    const chargerMain = this.shadowRoot!.querySelector(
+      "#charger-main",
+    ) as HTMLDivElement;
+
+    if (climateIconCtn) {
+      climateIconCtn.innerHTML = CLIMATE_ICONS[this.climate];
+    }
+    if (chargerMain) {
+      chargerMain.style.width = this.tempWidth;
+    }
 
     if (cityLink) {
       const isStatic = this.dataset.staticBadge === "true";

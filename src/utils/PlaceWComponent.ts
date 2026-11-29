@@ -99,6 +99,8 @@ class HTMLPlaceElement extends HTMLElement {
       continentName: this.continent ?? "",
       placeName: this.country ?? "",
       staticBadge: "true",
+      climate: motif.climate,
+      tempWidth: motif.tempWidth,
       firstLineMain: motif.mainColor,
       firstLineSecondary: motif.secondaryColor,
       secondLine: `${motif.dotPattern}`,

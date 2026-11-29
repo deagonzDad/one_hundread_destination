@@ -29,6 +29,7 @@ const {
 
 <Layout {title} {description} {image} {canonical}>
   <Fragment slot={"head"}></Fragment>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header transition:name="mainHeader" transition:animate={HeaderAnimation}>
     <div class="title--layer">
       <TitleComponent
@@ -83,12 +84,36 @@ const {
       </a>
     </nav>
   </header>
-  <main transition:name="mainContent" transition:animate={PageContentAnimation}>
+  <main
+    id="main-content"
+    tabindex="-1"
+    transition:name="mainContent"
+    transition:animate={PageContentAnimation}
+  >
     <slot />
   </main>
 </Layout>
 
 <style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 1rem;
+    z-index: 100;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .skip-link:focus {
+    left: 1.5rem;
+    outline: 3px solid #add8e6;
+    outline-offset: 2px;
+  }
   header {
     display: flex;
     flex-direction: row;
@@ -126,6 +151,7 @@ const {
     padding: 0.5rem 1.3rem;
     border-radius: 8px;
     cursor: pointer;
+    touch-action: manipulation;
     font-family: inherit;
     font-size: 1.6rem;
     line-height: 1;
@@ -194,9 +220,9 @@ const {
   }
   .credit-label {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 1.2rem;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.3rem;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.84);
     white-space: nowrap;
   }
   .social-links a {
@@ -261,6 +287,15 @@ const {
     }
     .title--layer {
       width: 100%;
+    }
+    nav {
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .social-links {
+      padding-left: 0;
     }
   }
 </style>

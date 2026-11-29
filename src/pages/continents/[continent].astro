@@ -6,7 +6,7 @@ import {
   generateUrl,
   getContinentKey,
 } from "@utils/urlGenerator";
-import { getCityMotif } from "@utils/RandomFiller";
+import { CLIMATE_ICONS, getCityMotif } from "@utils/RandomFiller";
 
 import MainLayout from "src/layouts/MainLayout.astro";
 
@@ -79,6 +79,7 @@ const image = `/images/continents/${continentImg}.webp`;
                 <a
                   href={generateUrl(`/continents/${lastCity}/`)}
                   class="btn-change btn-change--prev"
+                  rel="prev"
                   aria-label={`Previous continent: ${lastCityName}`}
                 >
                   <span class="material-icons icon-style" aria-hidden="true">
@@ -95,6 +96,7 @@ const image = `/images/continents/${continentImg}.webp`;
                 <a
                   href={generateUrl(`/continents/${nextCity}/`)}
                   class="btn-change btn-change--next"
+                  rel="next"
                   aria-label={`Next continent: ${nextCityName}`}
                 >
                   <span class="material-icons icon-style" aria-hidden="true">
@@ -106,8 +108,40 @@ const image = `/images/continents/${continentImg}.webp`;
               )
             }
           </div>
+          <details class="symbology-legend">
+            <summary class="symbology-summary">
+              <span>Climate Symbology</span>
+              <span class="symbology-hint">Icons · Temp · Rainfall · Season</span>
+            </summary>
+            <div class="symbology-grid">
+              <div class="symbology-group">
+                <span class="symbology-label">Climate Icons</span>
+                <ul class="symbology-icons-list">
+                  <li><span class="sym-icon" set:html={CLIMATE_ICONS.arctic} /> Arctic</li>
+                  <li><span class="sym-icon" set:html={CLIMATE_ICONS.alpine} /> Alpine</li>
+                  <li><span class="sym-icon" set:html={CLIMATE_ICONS.temperate} /> Temperate</li>
+                  <li><span class="sym-icon" set:html={CLIMATE_ICONS.mediterranean} /> Mediterranean</li>
+                  <li><span class="sym-icon" set:html={CLIMATE_ICONS.tropical} /> Tropical</li>
+                </ul>
+              </div>
+              <div class="symbology-group">
+                <span class="symbology-label">Indicators</span>
+                <p class="symbology-note">
+                  <strong>Bar:</strong> Cold → Warm &nbsp;·&nbsp;
+                  <strong>Sphere:</strong> Climate zone &nbsp;·&nbsp;
+                  <strong>Dots (1–4):</strong> Rainfall &nbsp;·&nbsp;
+                  <strong>Ring:</strong> Thin (Spring/Fall), Thick (Summer), Double (Year-round)
+                </p>
+              </div>
+            </div>
+          </details>
           <div class="card-body">
-            <div class="card-body-ctn" id="card-body-ctn">
+            <div
+              class="card-body-ctn"
+              id="card-body-ctn"
+              tabindex="0"
+              aria-label={`Destinations in ${name}`}
+            >
               {
                 destinations.map((item, index) => {
                   const motif = getCityMotif(item.city);
@@ -123,6 +157,8 @@ const image = `/images/continents/${continentImg}.webp`;
                         continentName,
                         item.city,
                       )}
+                      data-climate={motif.climate}
+                      data-temp-width={motif.tempWidth}
                       data-first-line-main={motif.mainColor}
                       data-first-line-secondary={motif.secondaryColor}
                       data-second-line={`${motif.dotPattern}`}
@@ -149,6 +185,7 @@ const image = `/images/continents/${continentImg}.webp`;
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: minmax(0%, 100%);
+    gap: 2rem;
   }
   .main-img {
     object-fit: contain;
@@ -173,9 +210,11 @@ const image = `/images/continents/${continentImg}.webp`;
       sans-serif;
     text-transform: capitalize;
     font-size: 3rem;
+    margin: 0;
+    text-wrap: balance;
   }
   .header-bar {
-    width: 95%;
+    width: 100%;
     height: 100%;
     align-self: flex-start;
   }
@@ -183,20 +222,105 @@ const image = `/images/continents/${continentImg}.webp`;
     display: flex;
     flex-direction: column;
     align-content: flex-end;
-    height: 90%;
+    height: 92%;
     width: 100%;
+    gap: 1rem;
   }
   .card-header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+  }
+  .symbology-legend {
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.8rem 1.5rem;
+    flex-shrink: 0;
+  }
+  .symbology-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.06em;
+    color: #add8e6;
+    user-select: none;
+  }
+  .symbology-summary::-webkit-details-marker {
+    display: none;
+  }
+  .symbology-hint {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .symbology-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .symbology-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .symbology-label {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: #add8e6;
+  }
+  .symbology-icons-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .symbology-icons-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sym-icon {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    color: #ffffff;
+  }
+  .sym-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .symbology-note {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.86);
   }
   .card-body {
     display: flex;
     height: 100%;
     min-height: 0;
-    padding: 2%;
+    padding: 1.5rem;
+    box-sizing: border-box;
     border-radius: 20px;
     background-color: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -233,6 +357,7 @@ const image = `/images/continents/${continentImg}.webp`;
     min-height: 52px;
     color: white;
     text-decoration: none;
+    touch-action: manipulation;
     border-radius: 1rem;
     border: 1px solid transparent;
     transition:

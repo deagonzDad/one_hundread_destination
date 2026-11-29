@@ -9,7 +9,7 @@ import BtnContinent from "src/components/BtnContinent.astro";
   backHref="/"
   backLabel="Home"
 >
-  <section class="not-found-canvas">
+  <section class="not-found-canvas" aria-labelledby="nf-title">
     <img
       src="/images/places/FullMap.webp"
       alt=""
@@ -24,7 +24,7 @@ import BtnContinent from "src/components/BtnContinent.astro";
 
     <div class="nf-panel">
       <p class="nf-kicker">0.00° N · 0.00° E — OFF THE ATLAS</p>
-      <h1 class="nf-title">404 · DESTINATION NOT FOUND</h1>
+      <h1 class="nf-title" id="nf-title">404 · DESTINATION NOT FOUND</h1>
       <p class="nf-message">
         No curated destination exists at this route. Head back home or re-center
         on the interactive world map.
@@ -85,11 +85,11 @@ import BtnContinent from "src/components/BtnContinent.astro";
     position: relative;
     z-index: 2;
     max-width: 60rem;
-    padding: 3rem 3.2rem;
+    padding: 3rem;
     border-radius: 20px;
-    background-color: rgba(10, 12, 16, 0.72);
+    background-color: rgba(10, 12, 16, 0.86);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
       0 20px 50px rgba(0, 0, 0, 0.55);
@@ -100,28 +100,39 @@ import BtnContinent from "src/components/BtnContinent.astro";
     font-size: 2rem;
     letter-spacing: 0.14em;
     color: #add8e6;
-    margin: 0 0 0.8rem;
+    margin: 0 0 1rem;
   }
 
   .nf-title {
     font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
     font-size: clamp(4rem, 6vw, 6.4rem);
     line-height: 1;
-    margin: 0 0 1.2rem;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
   }
 
   .nf-message {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 1.55rem;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.84);
-    margin: 0 0 2.6rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 2.5rem;
+    text-wrap: pretty;
   }
 
   .nf-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.6rem;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .not-found-canvas {
+      padding: 2rem 1.5rem;
+    }
+    .nf-panel {
+      padding: 2rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
