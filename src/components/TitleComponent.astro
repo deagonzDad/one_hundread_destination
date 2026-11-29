@@ -1,25 +1,61 @@
 ---
 import type { TransitionAnimationValue } from "astro";
-interface Props {
+export interface Props {
   fontSize?: number;
   transitionAnimate: TransitionAnimationValue;
   transitionName: string;
+  as?: "h1" | "span";
+  href?: string;
 }
-const { fontSize = 3, transitionAnimate, transitionName } = Astro.props;
+const {
+  fontSize = 3,
+  transitionAnimate,
+  transitionName,
+  as = "h1",
+  href,
+} = Astro.props;
+const Tag = as;
 ---
 
-<h1
-  class="title-font"
-  transition:animate={transitionAnimate}
-  transition:name={transitionName}
->
-  <span class="hundred-style">100</span>
-  <span class="title-text">
-    DREAM<br />DESTINATIONS
-  </span>
-</h1>
+{
+  href ? (
+    <a href={href} class="title-link" aria-label="100 Dream Destinations — Home">
+      <Tag
+        class="title-font"
+        transition:animate={transitionAnimate}
+        transition:name={transitionName}
+      >
+        <span class="hundred-style">100</span>
+        <span class="title-text">
+          DREAM<br />DESTINATIONS
+        </span>
+      </Tag>
+    </a>
+  ) : (
+    <Tag
+      class="title-font"
+      transition:animate={transitionAnimate}
+      transition:name={transitionName}
+    >
+      <span class="hundred-style">100</span>
+      <span class="title-text">
+        DREAM<br />DESTINATIONS
+      </span>
+    </Tag>
+  )
+}
 
 <style define:vars={{ fontSize }}>
+  .title-link {
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex;
+    border-radius: 6px;
+  }
+  .title-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
   .title-font {
     --base-font-size: calc(var(--fontSize) * 1rem);
     --min-font-size: calc(var(--base-font-size) / 3);
@@ -29,6 +65,7 @@ const { fontSize = 3, transitionAnimate, transitionName } = Astro.props;
     color: white;
     font-stretch: expanded;
     line-height: 1.1;
+    margin: 0;
   }
   .hundred-style {
     font-size: 2.5em;

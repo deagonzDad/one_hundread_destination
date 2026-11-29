@@ -4,7 +4,6 @@ import {
   QUERYSTRING_PLACE_TO_VISIT,
 } from "@constants/worldMapConstants";
 import {
-  generateDestinationUrl,
   generateUrl,
   GetJson,
   slugifyCity,
@@ -44,6 +43,7 @@ class HTMLPlaceElement extends HTMLElement {
   private _placeImg: HTMLImageElement | null = null;
   private _isUserPaused = false;
   private _isHoverPaused = false;
+  private _isFocusPaused = false;
   private _handlePlaceImgError: () => void = () => {
     if (!this._placeImg) {
       return;
@@ -58,6 +58,17 @@ class HTMLPlaceElement extends HTMLElement {
   private _handleMouseLeave: () => void = () => {
     this._isHoverPaused = false;
     this._syncPauseState();
+  };
+  private _handleFocusIn: () => void = () => {
+    this._isFocusPaused = true;
+    this._syncPauseState();
+  };
+  private _handleFocusOut: (event: FocusEvent) => void = (event) => {
+    const nextFocused = event.relatedTarget as Node | null;
+    if (!nextFocused || !this._scroller?.contains(nextFocused)) {
+      this._isFocusPaused = false;
+      this._syncPauseState();
+    }
   };
   private _handleToggleClick: () => void = () => {
     this._isUserPaused = !this._isUserPaused;
@@ -83,6 +94,8 @@ class HTMLPlaceElement extends HTMLElement {
   disconnectedCallback() {
     this._scroller?.removeEventListener("mouseenter", this._handleMouseEnter);
     this._scroller?.removeEventListener("mouseleave", this._handleMouseLeave);
+    this._scroller?.removeEventListener("focusin", this._handleFocusIn);
+    this._scroller?.removeEventListener("focusout", this._handleFocusOut);
     this._toggleBtn?.removeEventListener("click", this._handleToggleClick);
     this._placeImg?.removeEventListener("error", this._handlePlaceImgError);
   }
@@ -144,10 +157,9 @@ class HTMLPlaceElement extends HTMLElement {
         countryKey: this.country?.toLowerCase().replace(/\s/g, "-") ?? "",
         continentName: this.continent ?? "",
         placeName: this.country ?? "",
-        href:
-          continentForUrl && this.place
-            ? generateDestinationUrl(continentForUrl, this.place)
-            : "",
+        href: continentForUrl
+          ? generateUrl(`/continents/${continentForUrl}/`)
+          : "",
         weather: "test",
         firstLineMain: mainColor,
         firstLineSecondary: secondaryColor,
@@ -270,6 +282,8 @@ class HTMLPlaceElement extends HTMLElement {
   private _setupPauseControls() {
     this._scroller?.removeEventListener("mouseenter", this._handleMouseEnter);
     this._scroller?.removeEventListener("mouseleave", this._handleMouseLeave);
+    this._scroller?.removeEventListener("focusin", this._handleFocusIn);
+    this._scroller?.removeEventListener("focusout", this._handleFocusOut);
     this._toggleBtn?.removeEventListener("click", this._handleToggleClick);
 
     this._scroller = this.querySelector(Selectors.SCROLLER);
@@ -280,12 +294,15 @@ class HTMLPlaceElement extends HTMLElement {
     this._isUserPaused =
       this._toggleBtn?.getAttribute("aria-pressed") === "true";
     this._isHoverPaused = false;
+    this._isFocusPaused = false;
     this._syncToggleButton();
     this._syncPauseState();
 
     if (this._scroller) {
       this._scroller.addEventListener("mouseenter", this._handleMouseEnter);
       this._scroller.addEventListener("mouseleave", this._handleMouseLeave);
+      this._scroller.addEventListener("focusin", this._handleFocusIn);
+      this._scroller.addEventListener("focusout", this._handleFocusOut);
     }
     if (this._toggleBtn) {
       this._toggleBtn.addEventListener("click", this._handleToggleClick);
@@ -296,7 +313,7 @@ class HTMLPlaceElement extends HTMLElement {
     if (!this._scroller) {
       return;
     }
-    if (this._isUserPaused || this._isHoverPaused) {
+    if (this._isUserPaused || this._isHoverPaused || this._isFocusPaused) {
       this._scroller.setAttribute("data-paused", "true");
     } else {
       this._scroller.removeAttribute("data-paused");
@@ -426,7 +443,7 @@ class HTMLPlaceElement extends HTMLElement {
         position: relative;
       }
       .scroller__inner .accordion-item {
-        --base-time: 10s;
+        --base-time: 22s;
         width: var(--width-card);
         position: absolute;
         animation: autoRun var(--base-time) linear infinite;
@@ -444,8 +461,28 @@ class HTMLPlaceElement extends HTMLElement {
         }
       }
 
+      #placesScroll[data-paused="true"] {
+        overflow-x: auto;
+        overflow-y: hidden;
+        mask-image: none;
+        -webkit-mask-image: none;
+        scroll-snap-type: x proximity;
+        scrollbar-color: #732d91 transparent;
+        scrollbar-width: thin;
+      }
+
+      #placesScroll[data-paused="true"] .scroller__inner {
+        position: static;
+        gap: 1.2rem;
+        min-width: max-content;
+        padding-bottom: 0.6rem;
+      }
+
       #placesScroll[data-paused="true"] .accordion-item {
-        animation-play-state: paused;
+        position: static;
+        animation: none;
+        flex: 0 0 var(--width-card);
+        scroll-snap-align: start;
       }
 
       @media (prefers-reduced-motion: reduce) {

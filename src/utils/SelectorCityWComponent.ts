@@ -21,6 +21,7 @@ type ringKeys = keyof typeof ringType;
 type baseDataset = string | undefined;
 class HTMLPlaceElement extends HTMLElement {
   private countryKey: baseDataset;
+  private placeName: baseDataset;
   private placeKey: baseDataset;
   private continentName: baseDataset;
   private weatherType: baseDataset;
@@ -36,17 +37,17 @@ class HTMLPlaceElement extends HTMLElement {
 
     this.shadowRoot!.innerHTML = `
     <a class="selector-city-link" id="city-link" href="#">
-      <div class="flex-item" id="weather-ctn"></div>
+      <div class="flex-item" id="weather-ctn" aria-hidden="true"></div>
       <div class="flex-item item-2">
         <div id="title-ctn">
         </div>
-        <div class="charger-ctn">
+        <div class="charger-ctn" aria-hidden="true">
           <div class="charger-main"></div>
         </div>
       </div>
-      <div class="flex-item" id="first-line"></div>
-      <div class="flex-item diamond" id="second-line"></div>
-      <div class="flex-item" id="third-line"></div>
+      <div class="flex-item" id="first-line" aria-hidden="true"></div>
+      <div class="flex-item diamond" id="second-line" aria-hidden="true"></div>
+      <div class="flex-item" id="third-line" aria-hidden="true"></div>
     </a>
     `;
   }
@@ -60,13 +61,14 @@ class HTMLPlaceElement extends HTMLElement {
 
   private _extractAndFilterData() {
     this.countryKey = this.dataset.countryKey;
+    this.placeName = this.dataset.placeName;
     this.placeKey = this.dataset.placeKey;
     this.continentName = this.dataset.continentName;
     this.weatherType = this.dataset.weather;
     this.firstLineMain = this.dataset.firstLineMain;
     this.firstLineSecondary = this.dataset.firstLineSecondary;
     this.secondLine = getPositiveInteger(this.dataset.secondLine);
-    this.thirdLine = this.dataset.thirdLine as ringKeys;
+    this.thirdLine = (this.dataset.thirdLine as ringKeys) || "doubleRing";
   }
 
   private _createNewElements() {
@@ -121,15 +123,19 @@ class HTMLPlaceElement extends HTMLElement {
       imgCtn.classList.add("weather-img");
       imgDivCtn.replaceChildren(imgCtn);
 
-      textDivCtn.innerHTML = `<p>${this.placeKey}</p><small>${this.countryKey}</small>`;
+      const displayCountry =
+        this.placeName || this.countryKey?.replace(/-/g, " ") || "";
+      textDivCtn.innerHTML = `<p>${this.placeKey}</p><small>${displayCountry}</small>`;
 
       firstLineDivCtn.innerHTML = `<div class="sphere" style="--var-main:${this.firstLineMain}; --var-secondary:${this.firstLineSecondary}"></div>`;
 
-      thirdLineDivCtn.innerHTML = ringType[this.thirdLine];
+      thirdLineDivCtn.innerHTML =
+        ringType[this.thirdLine] ?? ringType.doubleRing;
 
-      const dotLayout: string = patterns[
-        (this.secondLine as keyof typeof patterns) ?? 1
-      ]
+      const patternKey = (
+        this.secondLine && this.secondLine in patterns ? this.secondLine : 1
+      ) as keyof typeof patterns;
+      const dotLayout: string = patterns[patternKey]
         .map((cellType) => {
           if (cellType === "o") {
             return `<div class="dot"></div>`;

@@ -1,6 +1,17 @@
 ---
 import { POSITION_NAME_MAP } from "@constants/worldMapConstants";
-import { generateUrl } from "@utils/urlGenerator";
+import { ALL_DESTINATIONS } from "src/data/destinations";
+import {
+  generateDestinationUrl,
+  generateUrl,
+  getContinentKey,
+} from "@utils/urlGenerator";
+import {
+  generateRandomNumber,
+  randomColorGen,
+  randomIndexGen,
+  validCircles,
+} from "@utils/RandomFiller";
 
 import MainLayout from "src/layouts/MainLayout.astro";
 
@@ -9,6 +20,9 @@ export async function getStaticPaths() {
     ([key, { continentImg, name }], index, array) => {
       const lastEntry = array[index - 1];
       const nextEntry = array[index + 1];
+      const destinations = ALL_DESTINATIONS.filter(
+        (d) => getContinentKey(d.continent) === key,
+      );
       return {
         params: { continent: key },
         props: {
@@ -19,6 +33,7 @@ export async function getStaticPaths() {
           nextCity: nextEntry?.[0],
           nextCityName: nextEntry?.[1].name,
           name,
+          destinations,
         },
       };
     },
@@ -33,6 +48,7 @@ const {
   nextCity,
   nextCityName,
   name,
+  destinations,
 } = Astro.props;
 const image = `/images/continents/${continentImg}.webp`;
 ---
@@ -41,6 +57,8 @@ const image = `/images/continents/${continentImg}.webp`;
   title={`Explore ${name} - 100 Destinations`}
   description={`Discover the best places to visit in ${name}. Plan your next adventure with our guide to ${name}'s top attractions.`}
   image={image}
+  backHref="/continents/"
+  backLabel="Back to World Map"
 >
   <article
     class="main-body"
@@ -50,7 +68,7 @@ const image = `/images/continents/${continentImg}.webp`;
   >
     <div class="secondary-block">
       <img
-        src=""
+        src={generateUrl(image)}
         alt={`Map of ${name}`}
         class="main-img"
         id="main-img"
@@ -76,7 +94,7 @@ const image = `/images/continents/${continentImg}.webp`;
                 <span />
               )
             }
-            <p class="secondary-title">{name}</p>
+            <h1 class="secondary-title">{name}</h1>
             {
               nextCity ? (
                 <a
@@ -94,7 +112,27 @@ const image = `/images/continents/${continentImg}.webp`;
             }
           </div>
           <div class="card-body">
-            <div class="card-body-ctn" id="card-body-ctn"></div>
+            <div class="card-body-ctn" id="card-body-ctn">
+              {
+                destinations.map((item, index) => (
+                  <selector-city
+                    data-place-key={item.city}
+                    data-country-key={item.country
+                      .toLowerCase()
+                      .replace(/\s/g, "-")}
+                    data-continent-name={continentImg}
+                    data-place-name={item.country}
+                    data-href={generateDestinationUrl(continentName, item.city)}
+                    data-weather="test"
+                    data-first-line-main={randomColorGen()}
+                    data-first-line-secondary={randomColorGen()}
+                    data-second-line={`${generateRandomNumber()}`}
+                    data-third-line={`${validCircles[randomIndexGen()]}`}
+                    style={`--item-index: ${Math.min(index, 12)}`}
+                  />
+                ))
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -104,69 +142,6 @@ const image = `/images/continents/${continentImg}.webp`;
 
 <script>
   import "@utils/SelectorCityWComponent";
-  import {
-    GetJson,
-    generateDestinationUrl,
-    generateUrl,
-  } from "@utils/urlGenerator";
-  import { SetDataAttributes } from "@utils/DataParsers";
-  import {
-    generateRandomNumber,
-    randomColorGen,
-    randomIndexGen,
-    validCircles,
-  } from "@utils/RandomFiller";
-  import type { Places } from "src/types/continents";
-
-  function initializePage() {
-    const mainData = document.getElementById("main-article")?.dataset;
-    const mainImg = document.getElementById("main-img") as HTMLImageElement;
-    const cardBodyCtn = document.getElementById("card-body-ctn");
-
-    if (mainData && mainImg && cardBodyCtn) {
-      (async () => {
-        const jsonUrl = `json/${mainData.continentImg}.json`;
-        const file = (await GetJson(jsonUrl)) as Places;
-        if (!document.body.contains(cardBodyCtn)) {
-          return;
-        }
-        cardBodyCtn.innerHTML = "";
-
-        Object.entries(file).map(([key, item], index) => {
-          const cityElement = document.createElement("selector-city");
-
-          //RandomSelectorTemporal
-          const randomNumberTemp = generateRandomNumber();
-
-          const mainColor = randomColorGen();
-          const secondaryColor = randomColorGen();
-
-          SetDataAttributes(cityElement, {
-            placeKey: key,
-            countryKey: item.country.toLowerCase().replace(/\s/g, "-"),
-            continentName: mainData.continentImg ?? "",
-            placeName: item.country,
-            href: generateDestinationUrl(
-              mainData.continentName ?? mainData.continentImg ?? "",
-              key,
-            ),
-            weather: "test",
-            firstLineMain: mainColor,
-            firstLineSecondary: secondaryColor,
-            secondLine: `${randomNumberTemp}`,
-            thirdLine: `${validCircles[randomIndexGen()]}`,
-          });
-
-          cityElement.style.setProperty("--item-index", `${Math.min(index, 12)}`);
-          cardBodyCtn.appendChild(cityElement);
-        });
-      })();
-      const imgUrl = `images/continents/${mainData.continentImg}.webp`;
-      mainImg.src = generateUrl(imgUrl);
-    }
-  }
-
-  document.addEventListener("astro:page-load", initializePage);
 </script>
 <style>
   .main-body {

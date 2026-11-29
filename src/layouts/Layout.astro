@@ -57,8 +57,14 @@ const {
   .page-wrapper {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100dvh;
+    height: 100dvh;
     padding: 1.5rem;
     box-sizing: border-box;
+  }
+  @media (max-width: 1000px) {
+    .page-wrapper {
+      height: auto;
+    }
   }
 </style>

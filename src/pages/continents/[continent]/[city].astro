@@ -43,7 +43,14 @@ const hasCustomImage = Boolean(destination.image);
 const image = destination.image || `/images/places/${citySlug}.webp`;
 ---
 
-<MainLayout {title} {description} {image} canonical={Astro.url}>
+<MainLayout
+  {title}
+  {description}
+  {image}
+  canonical={Astro.url}
+  backHref={`/continents/${continentKey}/`}
+  backLabel={`Back to ${continentDisplayName}`}
+>
   <place-component
     class="main-body"
     data-place={destination.city}
@@ -245,7 +252,7 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     height: 80%;
   }
   #continentImg {
-    background-color: none;
+    background-color: transparent;
     width: 100%;
     height: 100%;
     object-fit: contain;

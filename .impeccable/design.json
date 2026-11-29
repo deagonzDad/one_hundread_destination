@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T21:41:30-06:00",
+  "title": "Design System: One Hundred Destination",
+  "extensions": {
+    "colorMeta": {
+      "royal-plum": {
+        "role": "primary",
+        "displayName": "Royal Plum",
+        "canonical": "#732d91",
+        "tonalRamp": [
+          "oklch(20% 0.08 313)",
+          "oklch(28% 0.12 313)",
+          "oklch(36% 0.15 313)",
+          "oklch(44% 0.17 313)",
+          "oklch(55% 0.16 313)",
+          "oklch(68% 0.12 313)",
+          "oklch(82% 0.07 313)",
+          "oklch(94% 0.03 313)"
+        ]
+      },
+      "royal-plum-deep": {
+        "role": "primary",
+        "displayName": "Royal Plum Deep",
+        "canonical": "#5b2273",
+        "tonalRamp": [
+          "oklch(18% 0.08 313)",
+          "oklch(26% 0.11 313)",
+          "oklch(34% 0.14 313)",
+          "oklch(42% 0.15 313)",
+          "oklch(53% 0.14 313)",
+          "oklch(66% 0.10 313)",
+          "oklch(80% 0.06 313)",
+          "oklch(93% 0.02 313)"
+        ]
+      },
+      "horizon-mist": {
+        "role": "secondary",
+        "displayName": "Horizon Mist",
+        "canonical": "#add8e6",
+        "tonalRamp": [
+          "oklch(22% 0.04 215)",
+          "oklch(34% 0.05 215)",
+          "oklch(46% 0.06 215)",
+          "oklch(58% 0.06 215)",
+          "oklch(70% 0.06 215)",
+          "oklch(82% 0.05 215)",
+          "oklch(89% 0.04 215)",
+          "oklch(96% 0.02 215)"
+        ]
+      },
+      "cobalt-edge": {
+        "role": "secondary",
+        "displayName": "Cobalt Edge",
+        "canonical": "#0000cd",
+        "tonalRamp": [
+          "oklch(20% 0.14 264)",
+          "oklch(30% 0.20 264)",
+          "oklch(40% 0.25 264)",
+          "oklch(50% 0.24 264)",
+          "oklch(62% 0.19 264)",
+          "oklch(74% 0.13 264)",
+          "oklch(86% 0.07 264)",
+          "oklch(95% 0.02 264)"
+        ]
+      },
+      "signal-beacon": {
+        "role": "tertiary",
+        "displayName": "Signal Beacon",
+        "canonical": "#ff0000",
+        "tonalRamp": [
+          "oklch(22% 0.10 29)",
+          "oklch(34% 0.16 29)",
+          "oklch(46% 0.21 29)",
+          "oklch(58% 0.24 29)",
+          "oklch(65% 0.22 29)",
+          "oklch(76% 0.15 29)",
+          "oklch(87% 0.08 29)",
+          "oklch(95% 0.03 29)"
+        ]
+      },
+      "obsidian-canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(78% 0 0)",
+          "oklch(89% 0 0)",
+          "oklch(96% 0 0)"
+        ]
+      },
+      "chalk-white": {
+        "role": "neutral",
+        "displayName": "Chalk White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(78% 0 0)",
+          "oklch(89% 0 0)",
+          "oklch(96% 0 0)"
+        ]
+      },
+      "card-ink": {
+        "role": "neutral",
+        "displayName": "Card Ink",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(22% 0 0)",
+          "oklch(34% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0 0)",
+          "oklch(96% 0 0)"
+        ]
+      },
+      "scrollbar-thumb": {
+        "role": "neutral",
+        "displayName": "Scrollbar Thumb",
+        "canonical": "#252525",
+        "tonalRamp": [
+          "oklch(16% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(78% 0 0)",
+          "oklch(89% 0 0)",
+          "oklch(96% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "100 DREAM DESTINATIONS masthead and primary pill CTAs."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Destination city headings inside detail cards."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Continent detail headers and section subheadings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Attraction descriptions inside expandable highlight cards."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "City selector rows and highlight accordion summaries."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dark-container-inset-glow",
+        "value": "0 0 2rem 1rem rgba(255, 255, 255, 0.1) inset",
+        "purpose": "Frames the scrollable continent destination list container on dark canvas."
+      },
+      {
+        "name": "list-row-inset-glow",
+        "value": "0 0 1rem 0.5rem rgba(255, 255, 255, 0.1) inset",
+        "purpose": "Defines resting city selector rows on dark canvas."
+      },
+      {
+        "name": "list-row-hover-lift",
+        "value": "0 0 1rem 0.5rem rgba(255, 255, 255, 0.16) inset, 0 6px 16px rgba(0, 0, 0, 0.35)",
+        "purpose": "Elevated hover state for city selector rows."
+      },
+      {
+        "name": "highlight-card-shadow",
+        "value": "0 4px 8px rgba(0, 0, 0, 0.14)",
+        "purpose": "Grounds Royal Plum accordion cards against Chalk White destination cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-lift",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Crisp deceleration for button lifts, row entrances, and map pin coordinate shifts."
+      },
+      {
+        "name": "duration-hover",
+        "value": "0.18s",
+        "purpose": "Hover transform duration for tactile controls."
+      },
+      {
+        "name": "duration-color",
+        "value": "0.2s",
+        "purpose": "Background and border color transitions."
+      },
+      {
+        "name": "pin-pulse",
+        "value": "2.4s ease-in-out infinite",
+        "purpose": "Ambient pulse for the Signal Beacon map pointer."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-stack",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Continent Pill Button",
+      "kind": "button",
+      "refersTo": "button-continent",
+      "description": "Full-pill primary CTA and continent navigation button on dark map canvases.",
+      "html": "<a href=\"#\" class=\"ds-btn-continent\">Start Exploring</a>",
+      "css": ".ds-btn-continent { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 10rem; border: 1px solid #ffffff; padding: 6px 30px; text-decoration: none; color: #ffffff; background: #000000; font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; font-size: 24px; letter-spacing: 0.04em; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-continent:hover { background-color: #add8e6; border-color: #0000cd; color: #000000; transform: translateY(-2px); } .ds-btn-continent:active { transform: scale(0.98); } .ds-btn-continent:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Back Button",
+      "kind": "nav",
+      "refersTo": "button-nav",
+      "description": "High-contrast inverted icon button in the top navigation bar.",
+      "html": "<button type=\"button\" class=\"ds-btn-nav\" aria-label=\"Go Back\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z\"/></svg></button>",
+      "css": ".ds-btn-nav { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background-color: #ffffff; color: #000000; border: 1px solid #ffffff; padding: 5px 10px; border-radius: 5px; cursor: pointer; transition: background-color 0.3s, color 0.3s, transform 0.15s ease; } .ds-btn-nav:hover { background-color: #000000; color: #ffffff; } .ds-btn-nav:active { transform: scale(0.96); } .ds-btn-nav:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Scroller Toggle Button",
+      "kind": "button",
+      "refersTo": "button-scroller-toggle",
+      "description": "Royal Plum Play/Pause control for the destination highlights marquee.",
+      "html": "<button type=\"button\" class=\"ds-btn-toggle\" aria-pressed=\"false\">Pause</button>",
+      "css": ".ds-btn-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background-color: #732d91; color: #ffffff; border: 2px solid transparent; border-radius: 6px; padding: 5px 14px; font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; font-size: 16px; letter-spacing: 0.05em; cursor: pointer; transition: background-color 0.2s ease; } .ds-btn-toggle:hover { background-color: #5b2273; } .ds-btn-toggle:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }"
+    },
+    {
+      "name": "City Selector Row",
+      "kind": "card",
+      "description": "Ambient inset-glow list row for selecting a destination within a continent.",
+      "html": "<a href=\"#\" class=\"ds-city-row\"><span class=\"ds-city-title\">Sydney</span><small class=\"ds-city-country\">Australia</small></a>",
+      "css": ".ds-city-row { display: flex; flex-direction: column; gap: 2px; width: 260px; padding: 12px 20px; border-radius: 10px; background: #000000; color: #ffffff; text-decoration: none; font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.1) inset; transition: background-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; } .ds-city-row:hover { background-color: rgba(255, 255, 255, 0.08); transform: translateY(-2px); box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.16) inset, 0 6px 16px rgba(0, 0, 0, 0.35); } .ds-city-row:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; } .ds-city-title { font-size: 20px; letter-spacing: 0.03em; } .ds-city-country { font-size: 14px; opacity: 0.85; }"
+    },
+    {
+      "name": "Highlight Accordion Card",
+      "kind": "card",
+      "refersTo": "card-highlight",
+      "description": "Expandable Royal Plum attraction card inside a Chalk White destination card.",
+      "html": "<details class=\"ds-highlight-card\" open><summary class=\"ds-highlight-summary\">Opera House</summary><p class=\"ds-highlight-body\">Iconic waterfront performing arts center framing Sydney Harbour.</p></details>",
+      "css": ".ds-highlight-card { width: 220px; background-color: #732d91; color: #ffffff; border-radius: 8px; padding: 14px 16px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14); } .ds-highlight-summary { font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; font-size: 18px; letter-spacing: 0.04em; cursor: pointer; margin-bottom: 6px; } .ds-highlight-summary:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 4px; } .ds-highlight-body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; line-height: 1.5; margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Nocturnal Atlas",
+    "overview": "One Hundred Destination treats the browser viewport like a backlit cartography table in a darkroom. A pure black canvas recedes completely so that continent silhouettes, destination photography, and bold condensed typography command the room. The visual identity honors Anell Velazquez's original design: stark monochrome structure punctuated by deliberate bursts of color—Royal Plum for destination highlights, Horizon Mist for interactive continent pills, and a pulsing Signal Beacon on the map.\n\nInteractions are tactile and poster-bold. Controls respond with crisp color inversions, subtle upward lifts, and immediate high-contrast focus rings, while respecting `prefers-reduced-motion` across every transition and marquee.",
+    "keyCharacteristics": [
+      "Pure black canvas (`#000000`) with stark white typography and structural contrast",
+      "Condensed all-caps display typography (`Bebas Neue`) paired with clean system sans-serif reading copy",
+      "Ambient inset white glow on dark list containers paired with sculptural, deeply rounded white destination cards",
+      "Tactile, poster-bold controls with 44px minimum touch targets and crisp hover/active feedback",
+      "Zero-framework static CSS with graceful reduced-motion fallbacks"
+    ],
+    "rules": [
+      {
+        "name": "The Nocturnal Canvas Rule",
+        "body": "Every page lives on Obsidian Canvas (`#000000`). Chalk White (`#ffffff`) is reserved for typography, borders, inverted navigation chrome, and the single focal destination card—never for full-bleed page backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Beacon Rule",
+        "body": "Signal Beacon (`#ff0000`) belongs only to the pulsing map pointer. Never reuse it for errors, badges, or buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Poster-and-Caption Rule",
+        "body": "Use `Bebas Neue` for display titles, navigation chrome, and short labels; switch to system sans-serif for any descriptive paragraph longer than one line.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ambient Glow Rule",
+        "body": "Dark-surface containers use translucent white inset glow to establish boundaries instead of opaque gray borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep `html { font-size: 62.5% }` (`1rem = 10px`) and `Bebas Neue` for display headings and navigation chrome, switching to system sans-serif for multi-line body copy.",
+      "Do preserve the `60px` sculptural radius on destination detail cards and photo frames, and `10rem` pills on continent/CTA buttons.",
+      "Do enforce `min-width: 44px; min-height: 44px` and visible `:focus-visible` outlines (`2px`–`3px` solid `#ffffff` on dark, `#1a1a1a` on light) on every interactive control.",
+      "Do provide a `prefers-reduced-motion: reduce` fallback for every transform, marquee, and pulse animation.",
+      "Do keep Anell Velazquez's design attribution links accessible in the header navigation."
+    ],
+    "donts": [
+      "Don't replace Obsidian Canvas (`#000000`) with a light page background or generic dark-gray SaaS cards.",
+      "Don't set long paragraphs of attraction copy in `Bebas Neue`; condensed all-caps hurts readability at body sizes.",
+      "Don't reuse Signal Beacon (`#ff0000`) outside the `PointerContinent` map pin.",
+      "Don't introduce heavy third-party UI component libraries that dilute the lightweight static Astro architecture or Anell Velazquez's visual identity."
+    ]
+  }
+}

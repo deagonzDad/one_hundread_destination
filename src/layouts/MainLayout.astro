@@ -10,17 +10,22 @@ import {
 } from "src/utils/transitions";
 import igIcon from "@assets/svg/ig-icon.svg";
 import linkedInIcon from "@assets/svg/linkedIn-icon.svg";
+import { generateUrl } from "@utils/urlGenerator";
 interface Props {
   title: string;
   description?: string;
   image?: string;
   canonical?: URL | string | undefined;
+  backHref?: string;
+  backLabel?: string;
 }
 const {
   title,
   image,
   description = "A journey to 100 dream destinations.",
   canonical,
+  backHref = "/continents/",
+  backLabel = "Back to World Map",
 } = Astro.props;
 ---
 
@@ -29,6 +34,8 @@ const {
   <header transition:name="mainHeader" transition:animate={HeaderAnimation}>
     <div class="title--layer">
       <TitleComponent
+        as="span"
+        href={generateUrl("/")}
         transitionName="titleText"
         transitionAnimate={TextAnimationMix}
       />
@@ -37,13 +44,14 @@ const {
       <div class="social-links">
         <a
           href="https://www.linkedin.com/in/anellvelazquez/"
-          aria-label="LinkedIn"
+          aria-label="Design by Anell Velazquez on LinkedIn"
+          title="Design by Anell Velazquez on LinkedIn"
           target="_blank"
           rel="noopener noreferrer"
         >
           <img
             src={linkedInIcon.src}
-            alt="LinkedIn"
+            alt=""
             width="24"
             height="24"
             decoding="async"
@@ -51,23 +59,28 @@ const {
         </a>
         <a
           href="https://www.instagram.com/anell.design/"
-          aria-label="Instagram"
+          aria-label="Design by Anell Velazquez on Instagram"
+          title="Design by Anell Velazquez on Instagram"
           target="_blank"
           rel="noopener noreferrer"
         >
           <img
             src={igIcon.src}
-            alt="Instagram"
+            alt=""
             width="24"
             height="24"
             decoding="async"
           />
         </a>
-        <!-- Add more social media links here -->
       </div>
-      <button class="nav-button" onclick="history.back()" aria-label="Go Back">
+      <a
+        class="nav-button"
+        href={generateUrl(backHref)}
+        aria-label={backLabel}
+        title={backLabel}
+      >
         <span class="material-icons" aria-hidden="true">arrow_back</span>
-      </button>
+      </a>
     </nav>
   </header>
   <main transition:name="mainContent" transition:animate={PageContentAnimation}>
@@ -104,6 +117,8 @@ const {
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
+    box-sizing: border-box;
+    text-decoration: none;
     background-color: #fff;
     color: #000;
     border: 1px solid #fff;
