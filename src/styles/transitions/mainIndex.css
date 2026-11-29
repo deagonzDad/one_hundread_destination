@@ -104,6 +104,50 @@
   }
 }
 
+@keyframes vt-card-swipe-forward-old {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-16%, 10px, 0) rotate(-3deg) scale(0.94);
+  }
+}
+
+@keyframes vt-card-swipe-forward-new {
+  from {
+    opacity: 0;
+    transform: translate3d(16%, 10px, 0) rotate(3deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes vt-card-swipe-back-old {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(16%, 10px, 0) rotate(3deg) scale(0.94);
+  }
+}
+
+@keyframes vt-card-swipe-back-new {
+  from {
+    opacity: 0;
+    transform: translate3d(-16%, 10px, 0) rotate(-3deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
 ::view-transition-group(titleText) {
   animation-duration: 340ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);

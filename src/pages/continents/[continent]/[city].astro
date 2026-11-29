@@ -9,6 +9,10 @@ import {
   generateDestinationUrl,
 } from "@utils/urlGenerator";
 import MainLayout from "src/layouts/MainLayout.astro";
+import {
+  CityCardSwipeAnimation,
+  TextAnimationMix,
+} from "src/utils/transitions";
 
 export async function getStaticPaths() {
   return ALL_DESTINATIONS.map((destination) => {
@@ -92,7 +96,11 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     data-y={destination.coords.y}
   >
     <div class="element-ctn ctn-left">
-      <article class="main-card">
+      <article
+        class="main-card"
+        transition:name="cityCard"
+        transition:animate={CityCardSwipeAnimation}
+      >
         <div class="cinema-hero">
           <img
             src={image}
@@ -177,6 +185,8 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
       <nav
         class="city-switcher"
         aria-label={`Switch cities in ${continentDisplayName}`}
+        transition:name="citySwitcher"
+        transition:animate={TextAnimationMix}
       >
         {
           prevCity && (
@@ -352,8 +362,36 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     };
   }
 
-  initPlacesCarousel();
-  document.addEventListener("astro:after-swap", initPlacesCarousel);
+  function syncPersistedMapPointer() {
+    const placeEl = document.querySelector<HTMLElement>("place-component");
+    const pointerEl = document.getElementById("continentImg");
+    if (!placeEl || !pointerEl) return;
+
+    const x = placeEl.dataset.x;
+    const y = placeEl.dataset.y;
+    if (x && y) {
+      pointerEl.dataset.x = x;
+      pointerEl.dataset.y = y;
+    }
+  }
+
+  function initCityPage() {
+    initPlacesCarousel();
+    syncPersistedMapPointer();
+  }
+
+  initCityPage();
+  document.addEventListener("astro:page-load", initCityPage);
+
+  document.addEventListener("astro:before-preparation", (event) => {
+    const source = event.sourceElement;
+    if (
+      source instanceof HTMLAnchorElement &&
+      source.getAttribute("rel") === "prev"
+    ) {
+      event.direction = "back";
+    }
+  });
 </script>
 
 <style>

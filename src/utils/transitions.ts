@@ -14,6 +14,10 @@ const KeyFrameNames = {
   contentForwardNew: "vt-content-forward-new",
   contentBackOld: "vt-content-back-old",
   contentBackNew: "vt-content-back-new",
+  cardSwipeForwardOld: "vt-card-swipe-forward-old",
+  cardSwipeForwardNew: "vt-card-swipe-forward-new",
+  cardSwipeBackOld: "vt-card-swipe-back-old",
+  cardSwipeBackNew: "vt-card-swipe-back-new",
 } as const;
 
 const EASE_OUT_EXPO = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -112,4 +116,39 @@ const ContentBackward: TransitionAnimationPair = {
 export const PageContentAnimation: TransitionDirectionalAnimations = {
   forwards: ContentForward,
   backwards: ContentBackward,
+};
+
+const CardSwipeForward: TransitionAnimationPair = {
+  old: {
+    name: KeyFrameNames.cardSwipeForwardOld,
+    duration: "320ms",
+    easing: EASE_IN_OUT,
+    fillMode: "both",
+  },
+  new: {
+    name: KeyFrameNames.cardSwipeForwardNew,
+    duration: "380ms",
+    easing: EASE_OUT_EXPO,
+    fillMode: "both",
+  },
+};
+
+const CardSwipeBackward: TransitionAnimationPair = {
+  old: {
+    name: KeyFrameNames.cardSwipeBackOld,
+    duration: "320ms",
+    easing: EASE_IN_OUT,
+    fillMode: "both",
+  },
+  new: {
+    name: KeyFrameNames.cardSwipeBackNew,
+    duration: "380ms",
+    easing: EASE_OUT_EXPO,
+    fillMode: "both",
+  },
+};
+
+export const CityCardSwipeAnimation: TransitionDirectionalAnimations = {
+  forwards: CardSwipeForward,
+  backwards: CardSwipeBackward,
 };
