@@ -61,62 +61,81 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     data-y={destination.coords.y}
   >
     <div class="element-ctn ctn-left">
-      <div class="main-card">
-        <h1 class="city-heading">{destination.city}</h1>
-        <div class="place-image">
+      <article class="main-card">
+        <div class="cinema-hero">
           <img
             src={image}
             id="placeImg"
+            class="cinema-img"
             alt={`${destination.city}, ${destination.country}`}
             data-ai-generated={hasCustomImage ? "false" : "true"}
             decoding="async"
             fetchpriority="high"
           />
+          <div class="cinema-scrim">
+            <span class="cinema-country">{destination.country}</span>
+            <h1 class="cinema-title" id="cityHeading">{destination.city}</h1>
+          </div>
         </div>
-        <div class="places-header">
-          <h2 class="places-heading" id="placesHeading">Places to visit</h2>
-          <button
-            type="button"
-            class="scroller-toggle-btn"
-            id="placesToggleBtn"
-            aria-pressed="false"
-            aria-controls="placesScroll"
-          >
-            Pause
-          </button>
-        </div>
-        <div
-          class="data-ctn"
-          id="placesScroll"
-          aria-labelledby="placesHeading"
-        >
+
+        <div class="card-body">
+          <div class="places-header">
+            <h2 class="places-heading" id="placesHeading">Places to visit</h2>
+            <button
+              type="button"
+              class="scroller-toggle-btn"
+              id="placesCycleToggle"
+              aria-pressed="false"
+            >
+              Pause
+            </button>
+          </div>
+
           <div
-            class="scroller__inner"
-            style={`--width-card:220px;--quantity:${destination.placesToVisit.length};`}
+            class="places-tabs"
+            role="tablist"
+            aria-labelledby="placesHeading"
           >
+            {
+              destination.placesToVisit.map(({ placeName }, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class:list={["place-tab", { active: idx === 0 }]}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  aria-controls={`place-panel-${idx}`}
+                  data-place-tab={String(idx)}
+                >
+                  <span class="place-tab-num">0{idx + 1}</span>
+                  <span>{placeName}</span>
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="place-spotlight" aria-live="polite">
             {
               destination.placesToVisit.map(
                 ({ placeName, description: placeDesc }, idx) => (
-                  <details
-                    class="accordion-item"
-                    style={`--position: ${idx + 1}`}
-                    open
+                  <div
+                    id={`place-panel-${idx}`}
+                    role="tabpanel"
+                    class:list={["place-panel", { active: idx === 0 }]}
+                    data-place-panel={String(idx)}
+                    hidden={idx !== 0}
                   >
-                    <summary class="accordion-header">
-                      <h3 class="place-card-title">{placeName}</h3>
-                    </summary>
-                    <div class="accordion-content">
-                      <p>{placeDesc}</p>
-                    </div>
-                  </details>
+                    <h3 class="place-panel-title">{placeName}</h3>
+                    <p class="place-panel-desc">{placeDesc}</p>
+                  </div>
                 ),
               )
             }
           </div>
         </div>
-      </div>
+      </article>
     </div>
-    <div class="element-ctn">
+
+    <div class="element-ctn ctn-right">
       <div class="card-main-ctn" id="selectorCityCtn"></div>
       <div class="img-ctn">
         <PointerContinent
@@ -129,164 +148,330 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
   </place-component>
 </MainLayout>
 
+<script>
+  import "@utils/PlaceWComponent";
+
+  function initPlacesSpotlight() {
+    const tabs = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-place-tab]"),
+    );
+    const panels = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-place-panel]"),
+    );
+    const toggleBtn = document.getElementById(
+      "placesCycleToggle",
+    ) as HTMLButtonElement | null;
+
+    if (!tabs.length || !panels.length) return;
+
+    let activeIndex = 0;
+    let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timerId: number | null = null;
+
+    function selectTab(index: number) {
+      activeIndex = index;
+      tabs.forEach((tab, idx) => {
+        const match = idx === index;
+        tab.classList.toggle("active", match);
+        tab.setAttribute("aria-selected", String(match));
+      });
+      panels.forEach((panel, idx) => {
+        const match = idx === index;
+        panel.classList.toggle("active", match);
+        panel.hidden = !match;
+      });
+    }
+
+    function syncToggleUi() {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = isPaused ? "Play" : "Pause";
+      toggleBtn.setAttribute("aria-pressed", String(isPaused));
+    }
+
+    function startCycle() {
+      if (timerId !== null) window.clearInterval(timerId);
+      if (isPaused || tabs.length <= 1) return;
+      timerId = window.setInterval(() => {
+        selectTab((activeIndex + 1) % tabs.length);
+      }, 6000);
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        selectTab(idx);
+        startCycle();
+      });
+    });
+
+    toggleBtn?.addEventListener("click", () => {
+      isPaused = !isPaused;
+      syncToggleUi();
+      if (isPaused && timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      } else {
+        startCycle();
+      }
+    });
+
+    syncToggleUi();
+    startCycle();
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        if (timerId !== null) window.clearInterval(timerId);
+      },
+      { once: true },
+    );
+  }
+
+  initPlacesSpotlight();
+  document.addEventListener("astro:after-swap", initPlacesSpotlight);
+</script>
+
 <style>
   .main-body {
     display: flex;
     height: 100%;
     flex-direction: row;
   }
+
   .element-ctn {
     width: 50%;
     display: flex;
     flex-direction: column;
   }
+
   .ctn-left {
     align-items: center;
     justify-content: center;
     height: 100%;
   }
+
+  .ctn-right {
+    justify-content: space-between;
+  }
+
   .main-card {
     display: flex;
-    background-color: white;
-    color: #1a1a1a;
-    height: 80%;
-    width: 80%;
-    border-radius: 60px;
     flex-direction: column;
-    box-sizing: border-box;
-    padding: 3rem;
-  }
-  .city-heading {
-    font-size: clamp(2.2rem, 2.5vw, 3.2rem);
-    line-height: 1.15;
-    margin: 0 0 1.2rem 0;
+    background-color: #ffffff;
     color: #1a1a1a;
-    letter-spacing: 0.04em;
-    flex-shrink: 0;
-  }
-  .place-image {
-    flex: 1;
-    min-height: 14rem;
-    width: 100%;
-    background-color: black;
+    width: 84%;
+    max-height: 86%;
     border-radius: 60px;
     overflow: hidden;
-    position: relative;
+    box-sizing: border-box;
   }
-  #placeImg {
+
+  .cinema-hero {
+    position: relative;
+    aspect-ratio: 16 / 7.8;
+    background-color: #000000;
+    flex-shrink: 0;
+  }
+
+  .cinema-img {
     width: 100%;
     height: 100%;
-    top: 50%;
-    left: 50%;
-    position: absolute;
     object-fit: cover;
-    transform: translate(-50%, -50%);
+    display: block;
   }
-  #placeImg.is-fallback {
-    object-fit: contain;
+
+  .cinema-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.84),
+      rgba(0, 0, 0, 0.08) 65%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.2rem 3rem;
+    color: #ffffff;
   }
+
+  .cinema-country {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: #add8e6;
+    text-transform: uppercase;
+  }
+
+  .cinema-title {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(3.4rem, 4.2vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: 0.04em;
+    margin: 0.2rem 0 0;
+    text-transform: uppercase;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 2.2rem 3rem 3rem;
+    gap: 1.4rem;
+    overflow-y: auto;
+  }
+
   .places-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 1.6rem;
-    margin-bottom: 0.8rem;
-    flex-shrink: 0;
   }
+
   .places-heading {
-    font-size: clamp(1.8rem, 2vw, 2.4rem);
-    line-height: 1.2;
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(2rem, 2.2vw, 2.5rem);
+    letter-spacing: 0.04em;
     margin: 0;
     color: #1a1a1a;
-    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
+
   .scroller-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     min-width: 44px;
     min-height: 44px;
+    padding: 0.5rem 1.6rem;
+    border-radius: 6px;
+    border: none;
     background-color: #732d91;
     color: #ffffff;
-    border: 2px solid transparent;
-    border-radius: 6px;
-    padding: 0.5rem 1.4rem;
-    font-family: inherit;
-    font-size: 1.6rem;
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 1.8rem;
     letter-spacing: 0.05em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: background-color 0.2s ease;
   }
+
   .scroller-toggle-btn:hover {
     background-color: #5b2273;
   }
+
   .scroller-toggle-btn:focus-visible {
     outline: 3px solid #1a1a1a;
     outline-offset: 2px;
   }
-  .data-ctn {
-    flex: 1;
-    min-height: 18rem;
+
+  .places-tabs {
     display: flex;
-    width: 100%;
-    align-items: start;
-    padding-top: 0.8rem;
-    overflow: hidden;
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 10% 90%,
-      transparent
-    );
+    flex-wrap: wrap;
+    gap: 0.8rem;
   }
+
+  .place-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.5rem 1.4rem;
+    border-radius: 8px;
+    border: 1px solid rgba(115, 45, 145, 0.35);
+    background: transparent;
+    color: #1a1a1a;
+    cursor: pointer;
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .place-tab:hover {
+    border-color: #732d91;
+    background: rgba(115, 45, 145, 0.08);
+  }
+
+  .place-tab.active {
+    background: #732d91;
+    color: #ffffff;
+    border-color: #732d91;
+  }
+
+  .place-tab:focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+
+  .place-tab-num {
+    opacity: 0.72;
+  }
+
+  .place-spotlight {
+    background: #732d91;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 1.8rem 2.2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  }
+
+  .place-panel-title {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 2.1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 0.6rem;
+  }
+
+  .place-panel-desc {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.45rem;
+    line-height: 1.55;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.94);
+  }
+
   .card-main-ctn {
     display: flex;
-    height: 15%;
-    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
   }
+
   .img-ctn {
     display: flex;
-    justify-content: center;
+    flex: 1;
     align-items: center;
-    height: 80%;
+    justify-content: center;
+    min-height: 0;
   }
-  #continentImg {
-    background-color: transparent;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .data-ctn {
-      mask-image: none;
-      -webkit-mask-image: none;
-      overflow-x: auto;
-      overflow-y: auto;
-    }
-  }
+
   @media (max-width: 1000px) {
     .main-body {
       flex-direction: column;
       height: auto;
+      gap: 2.4rem;
     }
+
     .element-ctn {
       width: 100%;
     }
-    .ctn-left {
-      height: auto;
-    }
+
     .main-card {
-      height: auto;
-      min-height: 45rem;
-      overflow: hidden;
+      width: 100%;
+      max-height: none;
+      border-radius: 36px;
     }
-    .card-main-ctn {
-      height: 30%;
+
+    .card-body {
+      padding: 2rem 2.2rem 2.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .place-tab,
+    .scroller-toggle-btn {
+      transition: none;
     }
   }
 </style>
-
-<script>
-  import "@utils/PlaceWComponent";
-</script>

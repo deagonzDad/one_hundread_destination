@@ -6,61 +6,119 @@ import BtnContinent from "src/components/BtnContinent.astro";
 <MainLayout
   title="404 - Page Not Found | 100 Destinations"
   description="The destination you are looking for could not be found. Return home or explore the world map."
+  backHref="/"
+  backLabel="Home"
 >
-  <section class="not-found">
-    <h1 class="code">404</h1>
-    <p class="subtitle">Destination Not Found</p>
-    <p class="message">
-      The route you followed is not on our map. Head back home or explore the
-      world map to find your next destination.
-    </p>
-    <div class="actions">
-      <BtnContinent href="/" text="Back Home" />
-      <BtnContinent href="/continents/" text="World Map" />
+  <section class="not-found-canvas">
+    <img
+      src="/images/places/FullMap.webp"
+      alt=""
+      aria-hidden="true"
+      class="nf-bg-map"
+    />
+    <span
+      class="lost-beacon"
+      style="left: 50%; top: 50%;"
+      aria-hidden="true"
+    ></span>
+
+    <div class="nf-panel">
+      <p class="nf-kicker">0.00° N · 0.00° E — OFF THE ATLAS</p>
+      <h1 class="nf-title">404 · DESTINATION NOT FOUND</h1>
+      <p class="nf-message">
+        No curated destination exists at this route. Head back home or re-center
+        on the interactive world map.
+      </p>
+      <div class="nf-actions">
+        <BtnContinent href="/continents/" text="Return to World Map" />
+        <BtnContinent href="/" text="Back Home" />
+      </div>
     </div>
   </section>
 </MainLayout>
 
 <style>
-  .not-found {
+  .not-found-canvas {
+    position: relative;
+    flex: 1;
+    min-height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100%;
-    text-align: center;
-    gap: 1.6rem;
-    padding: 2rem;
+    justify-content: flex-end;
+    padding: 4rem 3rem;
     box-sizing: border-box;
+    overflow: hidden;
   }
 
-  .code {
-    font-size: clamp(8rem, 18vw, 16rem);
-    line-height: 0.9;
-    margin: 0;
-    letter-spacing: 0.05em;
+  .nf-bg-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.28;
+    pointer-events: none;
   }
 
-  .subtitle {
-    font-size: clamp(2.4rem, 4vw, 4rem);
-    margin: 0;
-    letter-spacing: 0.08em;
+  .lost-beacon {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff0000;
+    box-shadow: 0 0 0 12px rgba(255, 0, 0, 0.25);
+    transform: translate(-50%, -50%);
+    animation: beacon-pulse 2.4s ease-in-out infinite;
   }
 
-  .message {
+  @keyframes beacon-pulse {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+  }
+
+  .nf-panel {
+    position: relative;
+    z-index: 2;
+    max-width: 60rem;
+  }
+
+  .nf-kicker {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.14em;
+    color: #add8e6;
+    margin: 0 0 0.8rem;
+  }
+
+  .nf-title {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(4rem, 6vw, 6.4rem);
+    line-height: 1;
+    margin: 0 0 1.2rem;
+  }
+
+  .nf-message {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    font-size: 1.6rem;
-    opacity: 0.85;
-    max-width: 52rem;
-    margin: 0;
-    line-height: 1.5;
+    font-size: 1.55rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.84);
+    margin: 0 0 2.6rem;
   }
 
-  .actions {
+  .nf-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
-    justify-content: center;
-    margin-top: 1.5rem;
+    gap: 1.6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lost-beacon {
+      animation: none;
+    }
   }
 </style>

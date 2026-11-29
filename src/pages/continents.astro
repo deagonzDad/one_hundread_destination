@@ -1,16 +1,108 @@
 ---
 import MainLayout from "src/layouts/MainLayout.astro";
 import FullMapComponent from "src/components/FullMapComponent.astro";
+import { CONTINENT_IDS, getDestinationsByContinent } from "src/data/destinations";
 
 const title = "Explore the World - 100 Destinations";
 const description =
   "Choose a continent to begin your journey. Discover unique places and cultures from around the globe on our interactive world map.";
+
+const continentPreviewMap: Record<string, { name: string; count: number; cities: string }> = {
+  na: {
+    name: "NORTH AMERICA",
+    count: getDestinationsByContinent("NorthAmerica").length,
+    cities: getDestinationsByContinent("NorthAmerica").slice(0, 3).map((d) => d.city).join(" · "),
+  },
+  sa: {
+    name: "SOUTH AMERICA",
+    count: getDestinationsByContinent("SouthAmerica").length,
+    cities: getDestinationsByContinent("SouthAmerica").slice(0, 3).map((d) => d.city).join(" · "),
+  },
+  eu: {
+    name: "EUROPE",
+    count: getDestinationsByContinent("Europe").length,
+    cities: getDestinationsByContinent("Europe").slice(0, 3).map((d) => d.city).join(" · "),
+  },
+  af: {
+    name: "AFRICA",
+    count: getDestinationsByContinent("Africa").length,
+    cities: getDestinationsByContinent("Africa").slice(0, 3).map((d) => d.city).join(" · "),
+  },
+  as: {
+    name: "ASIA",
+    count: getDestinationsByContinent("Asia").length,
+    cities: getDestinationsByContinent("Asia").slice(0, 3).map((d) => d.city).join(" · "),
+  },
+  au: {
+    name: "OCEANIA",
+    count: getDestinationsByContinent("Oceania").length,
+    cities: getDestinationsByContinent("Oceania").slice(0, 3).map((d) => d.city).join(" · "),
+  },
+};
+
+const totalDestinations = CONTINENT_IDS.reduce(
+  (sum, id) => sum + getDestinationsByContinent(id).length,
+  0
+);
 ---
 
 <MainLayout {title} {description} backHref="/" backLabel="Home">
   <h1 class="sr-only">Explore Continents</h1>
-  <FullMapComponent />
+
+  <div class="continents-stage">
+    <div
+      class="atlas-status-bar"
+      aria-live="polite"
+      data-previews={JSON.stringify(continentPreviewMap)}
+    >
+      <span class="atlas-status-label">
+        WORLD ATLAS · {totalDestinations} DESTINATIONS
+      </span>
+      <span class="atlas-status-preview" id="atlas-status-preview">
+        Hover or focus any continent to preview featured destinations.
+      </span>
+    </div>
+
+    <div class="continents-map-wrap">
+      <FullMapComponent />
+    </div>
+  </div>
 </MainLayout>
+
+<script>
+  function initContinentsStatusBar() {
+    const bar = document.querySelector<HTMLElement>(".atlas-status-bar");
+    const previewEl = document.getElementById("atlas-status-preview");
+    if (!bar || !previewEl) return;
+
+    const raw = bar.dataset.previews;
+    if (!raw) return;
+    const previews = JSON.parse(raw) as Record<
+      string,
+      { name: string; count: number; cities: string }
+    >;
+
+    const links = document.querySelectorAll<HTMLAnchorElement>(
+      '.continents-map-wrap a[href*="/continents/"]'
+    );
+
+    links.forEach((link) => {
+      const match = link.getAttribute("href")?.match(/\/continents\/([a-z]{2})/i);
+      const code = match?.[1]?.toLowerCase();
+      if (!code || !previews[code]) return;
+
+      const info = previews[code];
+      const update = () => {
+        previewEl.textContent = `${info.name} (${info.count} destinations) — ${info.cities}`;
+      };
+      link.addEventListener("mouseenter", update);
+      link.addEventListener("focus", update);
+    });
+  }
+
+  initContinentsStatusBar();
+  document.addEventListener("astro:after-swap", initContinentsStatusBar);
+</script>
 
 <style>
   .sr-only {
@@ -23,5 +115,44 @@ const description =
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+  }
+
+  .continents-stage {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 1.2rem;
+  }
+
+  .atlas-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 1.4rem 0.4rem rgba(255, 255, 255, 0.08) inset;
+  }
+
+  .atlas-status-label {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: 0.08em;
+    color: #add8e6;
+  }
+
+  .atlas-status-preview {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  .continents-map-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 </style>

@@ -6,7 +6,6 @@ import indexStyles from "@styles/index.module.css";
 import {
   IndexLayoutAnimation,
   TextAnimationMix,
-  // TextAnimationUpper,
 } from "src/utils/transitions";
 import BtnContinent from "src/components/BtnContinent.astro";
 ---
@@ -28,12 +27,52 @@ import BtnContinent from "src/components/BtnContinent.astro";
       fetchpriority="high"
     />
     <div class={indexStyles["main-block"]}>
+      <p class="home-kicker">CURATED NOCTURNAL ATLAS · 6 CONTINENTS</p>
       <TitleComponent
         fontSize={10}
         transitionAnimate={TextAnimationMix}
         transitionName="titleText"
       />
       <BtnContinent href="continents/" text="Start Exploring" />
+      <p class="home-credit">
+        Visual design by{" "}
+        <a
+          href="https://www.linkedin.com/in/anellvelazquez/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Anell Velazquez
+        </a>
+      </p>
     </div>
   </main>
 </Layout>
+
+<style>
+  .home-kicker {
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(1.6rem, 2vw, 2.2rem);
+    letter-spacing: 0.14em;
+    color: #add8e6;
+    margin: 0 0 0.6rem;
+    text-align: center;
+  }
+
+  .home-credit {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 1.4rem 0 0;
+    text-align: center;
+  }
+
+  .home-credit a {
+    color: #add8e6;
+    text-underline-offset: 3px;
+  }
+
+  .home-credit a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+</style>
