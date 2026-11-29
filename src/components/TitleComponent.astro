@@ -19,7 +19,12 @@ const Tag = as;
 
 {
   href ? (
-    <a href={href} class="title-link" aria-label="100 Dream Destinations — Home">
+    <a
+      href={href}
+      class="title-link"
+      style={`--fontSize: ${fontSize};`}
+      aria-label="100 Dream Destinations — Home"
+    >
       <Tag
         class="title-font"
         transition:animate={transitionAnimate}
@@ -34,6 +39,7 @@ const Tag = as;
   ) : (
     <Tag
       class="title-font"
+      style={`--fontSize: ${fontSize};`}
       transition:animate={transitionAnimate}
       transition:name={transitionName}
     >
@@ -45,7 +51,7 @@ const Tag = as;
   )
 }
 
-<style define:vars={{ fontSize }}>
+<style>
   .title-link {
     text-decoration: none;
     color: inherit;
@@ -69,13 +75,13 @@ const Tag = as;
   }
   .title-font {
     --base-font-size: calc(var(--fontSize) * 1rem);
-    --min-font-size: calc(var(--base-font-size) / 3);
+    --min-font-size: calc(var(--base-font-size) / 2.5);
     display: flex;
     align-items: center;
-    font-size: clamp(var(--min-font-size), 5vw, var(--base-font-size));
+    font-size: clamp(var(--min-font-size), 7.5vw, var(--base-font-size));
     color: white;
     font-stretch: expanded;
-    line-height: 0.94;
+    line-height: 1.02;
     margin: 0;
   }
   .hundred-style {

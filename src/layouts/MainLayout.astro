@@ -2,7 +2,6 @@
 import Layout from "./Layout.astro";
 import TitleComponent from "src/components/TitleComponent.astro";
 import {
-  HeaderAnimation,
   PageContentAnimation,
   TextAnimationMix,
 } from "src/utils/transitions";
@@ -30,10 +29,11 @@ const {
 <Layout {title} {description} {image} {canonical}>
   <Fragment slot={"head"}></Fragment>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header transition:name="mainHeader" transition:animate={HeaderAnimation}>
+  <header transition:name="mainHeader" transition:animate="none">
     <div class="title--layer">
       <TitleComponent
         as="span"
+        fontSize={4}
         href={generateUrl("/")}
         transitionName="titleText"
         transitionAnimate={TextAnimationMix}
