@@ -56,16 +56,17 @@ export class HTMLPointerElement extends HTMLElement {
           `0 0 ${originalWidth} ${originalHeight}`,
         );
 
-        // Make the image visible only after it has loaded successfully
-        imgCtn.style.visibility = "visible";
+        // Reveal the image smoothly only after it has loaded and synced viewBox
+        imgCtn.classList.add("is-loaded");
       };
 
       imgCtn.onerror = () => {
-        // Hide the image if it fails to load
-        imgCtn.style.visibility = "hidden";
+        // Keep the image hidden if it fails to load
+        imgCtn.classList.remove("is-loaded");
         console.error(`Failed to load image: ${imgCtn.src}`);
       };
 
+      imgCtn.classList.remove("is-loaded");
       imgCtn.src = this.dataset.imgSrc as string;
       imgCtn.alt = this.dataset.altDesc as string;
     }

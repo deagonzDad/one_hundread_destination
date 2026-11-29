@@ -92,8 +92,13 @@ const totalDestinations = CONTINENT_IDS.reduce(
       if (!code || !previews[code]) return;
 
       const info = previews[code];
+      const nextText = `${info.name} (${info.count} destinations) — ${info.cities}`;
       const update = () => {
-        previewEl.textContent = `${info.name} (${info.count} destinations) — ${info.cities}`;
+        if (previewEl.textContent === nextText) return;
+        previewEl.textContent = nextText;
+        previewEl.classList.remove("is-updating");
+        void previewEl.offsetWidth;
+        previewEl.classList.add("is-updating");
       };
       link.addEventListener("mouseenter", update);
       link.addEventListener("focus", update);
@@ -131,21 +136,58 @@ const totalDestinations = CONTINENT_IDS.reduce(
     align-items: center;
     gap: 1rem;
     padding: 1rem 2rem;
-    border-radius: 10px;
-    box-shadow: 0 0 1.4rem 0.4rem rgba(255, 255, 255, 0.08) inset;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 6px 18px rgba(0, 0, 0, 0.35);
   }
 
   .atlas-status-label {
     font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
     font-size: 1.9rem;
+    line-height: 1;
     letter-spacing: 0.08em;
     color: #add8e6;
+    transform: translateY(0.05em);
   }
 
   .atlas-status-preview {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 1.4rem;
+    line-height: 1.3;
     color: rgba(255, 255, 255, 0.84);
+  }
+
+  @keyframes status-preview-settle {
+    from {
+      opacity: 0.4;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .atlas-status-preview.is-updating {
+    animation: status-preview-settle 160ms var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes status-preview-settle-reduced {
+      from {
+        opacity: 0.6;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .atlas-status-preview.is-updating {
+      animation: status-preview-settle-reduced 120ms ease both;
+    }
   }
 
   .continents-map-wrap {

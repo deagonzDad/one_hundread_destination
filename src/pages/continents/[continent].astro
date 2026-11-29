@@ -78,7 +78,7 @@ const image = `/images/continents/${continentImg}.webp`;
               lastCity ? (
                 <a
                   href={generateUrl(`/continents/${lastCity}/`)}
-                  class="btn-change"
+                  class="btn-change btn-change--prev"
                   aria-label={`Previous continent: ${lastCityName}`}
                 >
                   <span class="material-icons icon-style" aria-hidden="true">
@@ -86,7 +86,7 @@ const image = `/images/continents/${continentImg}.webp`;
                   </span>
                 </a>
               ) : (
-                <span />
+                <span class="btn-change-spacer" aria-hidden="true" />
               )
             }
             <h1 class="secondary-title">{name}</h1>
@@ -94,7 +94,7 @@ const image = `/images/continents/${continentImg}.webp`;
               nextCity ? (
                 <a
                   href={generateUrl(`/continents/${nextCity}/`)}
-                  class="btn-change"
+                  class="btn-change btn-change--next"
                   aria-label={`Next continent: ${nextCityName}`}
                 >
                   <span class="material-icons icon-style" aria-hidden="true">
@@ -102,7 +102,7 @@ const image = `/images/continents/${continentImg}.webp`;
                   </span>
                 </a>
               ) : (
-                <span />
+                <span class="btn-change-spacer" aria-hidden="true" />
               )
             }
           </div>
@@ -198,7 +198,11 @@ const image = `/images/continents/${continentImg}.webp`;
     min-height: 0;
     padding: 2%;
     border-radius: 20px;
-    box-shadow: 0 0 2rem 1rem rgba(255, 255, 255, 0.1) inset;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 14px 36px rgba(0, 0, 0, 0.45);
     overflow-y: hidden;
   }
   .card-body-ctn {
@@ -211,27 +215,47 @@ const image = `/images/continents/${continentImg}.webp`;
     scrollbar-width: thin;
   }
   .icon-style {
-    font-size: 5rem;
+    font-size: 4.4rem;
+    line-height: 1;
+    display: block;
+    transition: transform 160ms var(--ease-out);
+  }
+  .btn-change-spacer {
+    display: inline-block;
+    min-width: 52px;
+    min-height: 52px;
   }
   .btn-change {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 52px;
+    min-height: 52px;
     color: white;
     text-decoration: none;
-    border-radius: 0.8rem;
+    border-radius: 1rem;
+    border: 1px solid transparent;
     transition:
-      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.2s ease;
+      transform 160ms var(--ease-out),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
   }
-  .btn-change:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-change:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .btn-change--prev:hover .icon-style {
+      transform: translateX(-3px);
+    }
+    .btn-change--next:hover .icon-style {
+      transform: translateX(3px);
+    }
   }
   .btn-change:active {
-    transform: scale(0.94);
+    transform: scale(0.95);
   }
   .btn-change:focus-visible {
     outline: 2px solid #fff;
@@ -253,16 +277,20 @@ const image = `/images/continents/${continentImg}.webp`;
     }
   }
   .card-body-ctn :global(selector-city) {
-    animation: city-item-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: city-item-enter 0.28s var(--ease-out) both;
     animation-delay: calc(var(--item-index, 0) * 35ms);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn-change {
-      transition: background-color 0.2s ease;
+    .btn-change,
+    .icon-style {
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
     }
     .btn-change:hover,
-    .btn-change:active {
+    .btn-change:active,
+    .btn-change:hover .icon-style {
       transform: none;
     }
     .card-body-ctn :global(selector-city) {

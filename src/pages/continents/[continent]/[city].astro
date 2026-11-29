@@ -79,58 +79,32 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
         </div>
 
         <div class="card-body">
-          <div class="places-header">
+          <section class="places-accordion" aria-labelledby="placesHeading">
             <h2 class="places-heading" id="placesHeading">Places to visit</h2>
-            <button
-              type="button"
-              class="scroller-toggle-btn"
-              id="placesCycleToggle"
-              aria-pressed="false"
-            >
-              Pause
-            </button>
-          </div>
-
-          <div
-            class="places-tabs"
-            role="tablist"
-            aria-labelledby="placesHeading"
-          >
-            {
-              destination.placesToVisit.map(({ placeName }, idx) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class:list={["place-tab", { active: idx === 0 }]}
-                  aria-selected={idx === 0 ? "true" : "false"}
-                  aria-controls={`place-panel-${idx}`}
-                  data-place-tab={String(idx)}
-                >
-                  <span class="place-tab-num">0{idx + 1}</span>
-                  <span>{placeName}</span>
-                </button>
-              ))
-            }
-          </div>
-
-          <div class="place-spotlight" aria-live="polite">
-            {
-              destination.placesToVisit.map(
-                ({ placeName, description: placeDesc }, idx) => (
-                  <div
-                    id={`place-panel-${idx}`}
-                    role="tabpanel"
-                    class:list={["place-panel", { active: idx === 0 }]}
-                    data-place-panel={String(idx)}
-                    hidden={idx !== 0}
-                  >
-                    <h3 class="place-panel-title">{placeName}</h3>
-                    <p class="place-panel-desc">{placeDesc}</p>
-                  </div>
-                ),
-              )
-            }
-          </div>
+            <div class="places-list">
+              {
+                destination.placesToVisit.map(
+                  ({ placeName, description: placeDesc }, idx) => (
+                    <details
+                      class="place-item"
+                      name="city-places"
+                      open={idx === 0}
+                    >
+                      <summary class="place-summary">
+                        <span class="place-num" aria-hidden="true">
+                          0{idx + 1}
+                        </span>
+                        <span class="place-name">{placeName}</span>
+                      </summary>
+                      <div class="place-content">
+                        <p class="place-desc">{placeDesc}</p>
+                      </div>
+                    </details>
+                  ),
+                )
+              }
+            </div>
+          </section>
         </div>
       </article>
     </div>
@@ -151,83 +125,29 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
 <script>
   import "@utils/PlaceWComponent";
 
-  function initPlacesSpotlight() {
-    const tabs = Array.from(
-      document.querySelectorAll<HTMLButtonElement>("[data-place-tab]"),
-    );
-    const panels = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-place-panel]"),
-    );
-    const toggleBtn = document.getElementById(
-      "placesCycleToggle",
-    ) as HTMLButtonElement | null;
-
-    if (!tabs.length || !panels.length) return;
-
-    let activeIndex = 0;
-    let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let timerId: number | null = null;
-
-    function selectTab(index: number) {
-      activeIndex = index;
-      tabs.forEach((tab, idx) => {
-        const match = idx === index;
-        tab.classList.toggle("active", match);
-        tab.setAttribute("aria-selected", String(match));
-      });
-      panels.forEach((panel, idx) => {
-        const match = idx === index;
-        panel.classList.toggle("active", match);
-        panel.hidden = !match;
-      });
-    }
-
-    function syncToggleUi() {
-      if (!toggleBtn) return;
-      toggleBtn.textContent = isPaused ? "Play" : "Pause";
-      toggleBtn.setAttribute("aria-pressed", String(isPaused));
-    }
-
-    function startCycle() {
-      if (timerId !== null) window.clearInterval(timerId);
-      if (isPaused || tabs.length <= 1) return;
-      timerId = window.setInterval(() => {
-        selectTab((activeIndex + 1) % tabs.length);
-      }, 6000);
-    }
-
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener("click", () => {
-        selectTab(idx);
-        startCycle();
-      });
-    });
-
-    toggleBtn?.addEventListener("click", () => {
-      isPaused = !isPaused;
-      syncToggleUi();
-      if (isPaused && timerId !== null) {
-        window.clearInterval(timerId);
-        timerId = null;
-      } else {
-        startCycle();
-      }
-    });
-
-    syncToggleUi();
-    startCycle();
-
+  // Fallback for browsers without native exclusive <details name="..."> support
+  if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
     document.addEventListener(
-      "astro:before-swap",
-      () => {
-        if (timerId !== null) window.clearInterval(timerId);
+      "toggle",
+      (event) => {
+        const details = event.target;
+        if (
+          !(details instanceof HTMLDetailsElement) ||
+          !details.open ||
+          !details.hasAttribute("name")
+        ) {
+          return;
+        }
+        const name = CSS.escape(details.getAttribute("name") ?? "");
+        for (const other of document.querySelectorAll<HTMLDetailsElement>(
+          `details[name="${name}"]`,
+        )) {
+          if (other !== details) other.open = false;
+        }
       },
-      { once: true },
+      { capture: true },
     );
   }
-
-  initPlacesSpotlight();
-  document.addEventListener("astro:after-swap", initPlacesSpotlight);
 </script>
 
 <style>
@@ -263,6 +183,9 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     border-radius: 60px;
     overflow: hidden;
     box-sizing: border-box;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.58),
+      0 0 0 1px rgba(255, 255, 255, 0.14);
   }
 
   .cinema-hero {
@@ -319,11 +242,10 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     overflow-y: auto;
   }
 
-  .places-header {
+  .places-accordion {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 1.2rem;
   }
 
   .places-heading {
@@ -335,95 +257,143 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
     text-transform: uppercase;
   }
 
-  .scroller-toggle-btn {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0.5rem 1.6rem;
-    border-radius: 6px;
-    border: none;
-    background-color: #732d91;
-    color: #ffffff;
-    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-    font-size: 1.8rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-
-  .scroller-toggle-btn:hover {
-    background-color: #5b2273;
-  }
-
-  .scroller-toggle-btn:focus-visible {
-    outline: 3px solid #1a1a1a;
-    outline-offset: 2px;
-  }
-
-  .places-tabs {
+  .places-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 0.8rem;
   }
 
-  .place-tab {
-    display: inline-flex;
+  .place-item {
+    border-radius: 14px;
+    border: 1px solid rgba(26, 26, 26, 0.12);
+    background: rgba(115, 45, 145, 0.03);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .place-item[open] {
+    background: #732d91;
+    color: #ffffff;
+    border-color: rgba(115, 45, 145, 0.9);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 8px 20px rgba(115, 45, 145, 0.24);
+  }
+
+  .place-summary {
+    list-style: none;
+    display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.8rem;
     min-height: 44px;
-    padding: 0.5rem 1.4rem;
-    border-radius: 8px;
-    border: 1px solid rgba(115, 45, 145, 0.35);
-    background: transparent;
-    color: #1a1a1a;
+    padding: 0.9rem 1.6rem;
     cursor: pointer;
     font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-    font-size: 1.8rem;
+    font-size: 1.9rem;
+    line-height: 1;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
+    user-select: none;
+    transition: transform 160ms var(--ease-out);
   }
 
-  .place-tab:hover {
-    border-color: #732d91;
-    background: rgba(115, 45, 145, 0.08);
+  .place-summary::-webkit-details-marker {
+    display: none;
   }
 
-  .place-tab.active {
-    background: #732d91;
-    color: #ffffff;
-    border-color: #732d91;
+  .place-summary::before {
+    content: "";
+    inline-size: 0.65em;
+    block-size: 0.65em;
+    flex-shrink: 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 200ms var(--ease-out);
   }
 
-  .place-tab:focus-visible {
+  .place-item[open] > .place-summary::before {
+    transform: rotate(45deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .place-item:not([open]):hover {
+      border-color: rgba(115, 45, 145, 0.45);
+      background: rgba(115, 45, 145, 0.08);
+    }
+  }
+
+  .place-summary:active {
+    transform: scale(0.99);
+  }
+
+  .place-summary:focus-visible {
     outline: 3px solid #1a1a1a;
-    outline-offset: 2px;
+    outline-offset: -3px;
+    border-radius: 12px;
   }
 
-  .place-tab-num {
+  .place-item[open] > .place-summary:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .place-num {
     opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+    transform: translateY(0.05em);
   }
 
-  .place-spotlight {
-    background: #732d91;
-    color: #ffffff;
-    border-radius: 16px;
-    padding: 1.8rem 2.2rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  .place-name {
+    transform: translateY(0.05em);
   }
 
-  .place-panel-title {
-    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-    font-size: 2.1rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin: 0 0 0.6rem;
+  .place-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
   }
 
-  .place-panel-desc {
+  .place-item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .place-item::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 240ms;
+      transition-timing-function: var(--ease-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .place-content {
+    padding: 0 1.6rem 1.4rem 3.4rem;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .place-item[open] .place-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    .place-item[open] .place-content {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  .place-desc {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 1.45rem;
     line-height: 1.55;
@@ -469,9 +439,21 @@ const image = destination.image || `/images/places/${citySlug}.webp`;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .place-tab,
-    .scroller-toggle-btn {
+    .place-summary,
+    .place-summary::before {
       transition: none;
+    }
+    .place-summary:active {
+      transform: none;
+    }
+    .place-content {
+      transform: none;
+      transition: opacity 140ms ease;
+    }
+    @starting-style {
+      .place-item[open] .place-content {
+        transform: none;
+      }
     }
   }
 </style>

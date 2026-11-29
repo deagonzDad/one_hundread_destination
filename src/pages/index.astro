@@ -69,6 +69,20 @@ import BtnContinent from "src/components/BtnContinent.astro";
   .home-credit a {
     color: #add8e6;
     text-underline-offset: 3px;
+    border-radius: 3px;
+    transition:
+      color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-credit a:hover {
+      color: #ffffff;
+    }
+  }
+
+  .home-credit a:active {
+    opacity: 0.78;
   }
 
   .home-credit a:focus-visible {

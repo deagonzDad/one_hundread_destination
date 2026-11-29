@@ -50,7 +50,18 @@ const Tag = as;
     text-decoration: none;
     color: inherit;
     display: inline-flex;
-    border-radius: 6px;
+    border-radius: 8px;
+    transition:
+      opacity 180ms ease,
+      transform 160ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .title-link:hover {
+      opacity: 0.88;
+    }
+  }
+  .title-link:active {
+    transform: scale(0.97);
   }
   .title-link:focus-visible {
     outline: 2px solid #fff;
@@ -64,15 +75,28 @@ const Tag = as;
     font-size: clamp(var(--min-font-size), 5vw, var(--base-font-size));
     color: white;
     font-stretch: expanded;
-    line-height: 1.1;
+    line-height: 0.94;
     margin: 0;
   }
   .hundred-style {
     font-size: 2.5em;
-    padding-top: 0.1em;
+    line-height: 0.85;
+    padding-top: 0.06em;
     padding-right: 0.1em;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .title-text {
+    display: block;
+    transform: translateY(0.03em);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .title-link {
+      transition: opacity 180ms ease;
+    }
+    .title-link:active {
+      transform: none;
+    }
   }
 </style>
